@@ -21,12 +21,17 @@ struct SettingsView: View {
                 // karşılar.
                 Section("settings.pro.section") {
                     if storeManager.isProActive {
-                        Label("settings.pro.active", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
+                        if storeManager.hasLifetime {
+                            Label("settings.pro.active_lifetime", systemImage: "checkmark.seal.fill")
+                                .foregroundStyle(.green)
+                        } else {
+                            Label("settings.pro.active", systemImage: "checkmark.seal.fill")
+                                .foregroundStyle(.green)
 
-                        Text("settings.pro.manage")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            Text("settings.pro.manage")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
 
                         Button("settings.pro.restore") {
                             Task { await storeManager.restorePurchases() }
@@ -56,6 +61,10 @@ struct SettingsView: View {
 
                         ProSubscriptionOfferView()
                     }
+                }
+
+                Section("tip.section") {
+                    TipJarView()
                 }
 
                 Section("settings.ezan_sound.section") {
@@ -98,7 +107,7 @@ struct SettingsView: View {
                 }
 
                 Section("settings.about.section") {
-                    LabeledContent("settings.about.version", value: "1.2")
+                    LabeledContent("settings.about.version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                     Link("settings.about.privacy", destination: URL(string: "https://miktat5535.github.io/kiblebul-privacy-policy/")!)
                 }
             }

@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct ContentView: View {
@@ -6,6 +7,7 @@ struct ContentView: View {
     @StateObject private var locationManager = LocationManager()
 
     @State private var didShowLaunchInterstitial = false
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         // ÖNEMLİ: Banner reklam, TabView'in ÜZERİNE bindirilmez.
@@ -46,9 +48,34 @@ struct ContentView: View {
         .onAppear {
             locationManager.requestPermission()
             showLaunchInterstitialOnce()
+            askForReviewIfAppropriate()
         }
         .onChange(of: storeManager.isProActive) { _, isPro in
             adsManager.updateProStatus(isPro)
+        }
+    }
+
+    /// Uygulamayı en az 3 farklı günde açmış kullanıcıdan, sürüm başına en
+    /// fazla bir kez App Store değerlendirmesi ister (Apple ayrıca yılda 3
+    /// gösterimle sınırlar). Mağazada değerlendirme sayısı görünürlüğü artırır.
+    private func askForReviewIfAppropriate() {
+        let defaults = UserDefaults.standard
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        let today = formatter.string(from: Date())
+
+        var days = Set(defaults.stringArray(forKey: "review.openDays") ?? [])
+        days.insert(today)
+        defaults.set(Array(days.sorted().suffix(10)), forKey: "review.openDays")
+
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        guard days.count >= 3, defaults.string(forKey: "review.askedVersion") != version else { return }
+        defaults.set(version, forKey: "review.askedVersion")
+
+        // Açılış reklamıyla çakışmasın diye biraz geç gösterilir.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+            requestReview()
         }
     }
 

@@ -54,7 +54,7 @@
 "settings.pro.active" = "Ihr Abo ist aktiv — werbefreie Nutzung";
 "settings.pro.manage" = "Sie können Ihr Abo unter iPhone-Einstellungen > Apple-ID > Abonnements verwalten oder kündigen.";
 "settings.pro.restore" = "Käufe wiederherstellen";
-"settings.pro.description" = "In der kostenlosen Version können Sie Gebetszeiten, den Kibla-Kompass, die Kamera-(AR)-Ansicht und die Moscheenkarte insgesamt 3 Mal pro Tag nutzen. Mit einem Abo für Kıble Pro entfällt dieses Limit und Sie erhalten unbegrenzten, werbefreien Zugriff.";
+"settings.pro.description" = "In der kostenlosen Version können Sie die App 3 Mal pro Tag öffnen und nutzen. Kıble Pro entfernt dieses Limit und alle Werbung — einmalige Zahlung, für immer.";
 "settings.pro.monthly_title" = "Kıble Pro Monatlich";
 "settings.pro.yearly_title" = "Kıble Pro Jährlich";
 "settings.pro.per_month" = "%@ / Monat";
@@ -76,7 +76,7 @@
 /* Kostenloses Tageslimit / Paywall */
 "usage.banner.remaining" = "Heute verbleibende kostenlose Nutzungen: %d/%d";
 "usage.paywall.title" = "Ihr kostenloses Tageslimit ist erreicht";
-"usage.paywall.message" = "Sie haben die kostenlosen Funktionen von Kıble Bul heute bereits %d Mal genutzt. Abonnieren Sie Kıble Pro für unbegrenzten, werbefreien Zugriff.";
+"usage.paywall.message" = "Sie haben heute Ihre %d kostenlosen Sitzungen genutzt. Holen Sie sich Kıble Pro mit einer einmaligen Zahlung für unbegrenzte, werbefreie Nutzung.";
 "usage.paywall.reset_note" = "Ihre kostenlosen täglichen Nutzungen werden jede Nacht um Mitternacht zurückgesetzt.";
 
 /* Einstellungen — Adhan-Sound */
@@ -101,3 +101,14 @@
 "settings.about.section" = "Über";
 "settings.about.version" = "Version";
 "settings.about.privacy" = "Datenschutzerklärung";
+"settings.pro.lifetime_title" = "Kıble Pro Lebenslang";
+"settings.pro.one_time" = "%@ · einmalige Zahlung";
+"settings.pro.lifetime_badge" = "Kein Abo";
+"settings.pro.buy_lifetime" = "Einmalig kaufen";
+"settings.pro.lifetime_note" = "Einmalige Zahlung, keine automatische Verlängerung. Mit derselben Apple-ID auf allen Geräten wiederherstellbar.";
+"settings.pro.active_lifetime" = "Kıble Pro Lebenslang ist aktiv — unbegrenzt und werbefrei";
+"tip.section" = "Entwickler unterstützen";
+"tip.explanation" = "Kıble Bul wird von einem einzelnen Entwickler gebaut. Wenn es Ihnen gefällt, hilft ein kleiner Beitrag bei neuen Funktionen. Spenden schalten nichts frei und sind völlig freiwillig.";
+"tip.thanks.title" = "Vielen Dank!";
+"tip.thanks.message" = "Herzlichen Dank für Ihre Unterstützung. Sie helfen uns, Kıble Bul weiter zu verbessern.";
+"tip.thanks.ok" = "OK";

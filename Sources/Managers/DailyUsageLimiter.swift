@@ -57,15 +57,32 @@ final class DailyUsageLimiter: ObservableObject {
     ///
     /// - Returns: Hak düşürülebildiyse `true` (içerik gösterilebilir);
     ///   hak kalmadıysa `false` (paywall gösterilmeli).
+    ///
+    /// Bir "kullanım" = bir oturum: son düşürülen haktan sonraki
+    /// `sessionWindow` süresi içindeki sekme geçişleri ek hak YEMEZ. (Önceden
+    /// her sekme geçişi bir hak düşürüyordu; kullanıcı tek açılışta Pusula →
+    /// Vakitler → Kamera'ya geçince günün 3 hakkı birden bitiyordu.)
     @discardableResult
     func recordUse() -> Bool {
         resetIfNewDay()
+        let now = Date().timeIntervalSince1970
+        let lastUse = defaults.double(forKey: Self.lastUseKey)
+        let used = defaults.integer(forKey: Self.usageCountKey)
+        if used > 0, now - lastUse < Self.sessionWindow {
+            // Aynı oturum içindeyiz — hak düşürülmez, oturum süresi uzar.
+            defaults.set(now, forKey: Self.lastUseKey)
+            return true
+        }
         guard remainingUses > 0 else { return false }
-        let used = defaults.integer(forKey: Self.usageCountKey) + 1
-        defaults.set(used, forKey: Self.usageCountKey)
-        remainingUses = max(0, Self.dailyFreeLimit - used)
+        defaults.set(used + 1, forKey: Self.usageCountKey)
+        defaults.set(now, forKey: Self.lastUseKey)
+        remainingUses = max(0, Self.dailyFreeLimit - (used + 1))
         return true
     }
+
+    /// Bir oturumun süresi (saniye): bu süre içindeki sekme geçişleri tek kullanım sayılır.
+    static let sessionWindow: TimeInterval = 15 * 60
+    private static let lastUseKey = "dailyUsage.lastUse"
 
     private static func todayKey() -> String {
         // Sabit "yyyy-MM-dd" biçimi: cihazın yerel takvim gününü, dil/bölge

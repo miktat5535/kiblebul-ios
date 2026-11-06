@@ -54,7 +54,7 @@
 "settings.pro.active" = "Votre abonnement est actif — utilisation sans publicité";
 "settings.pro.manage" = "Vous pouvez gérer ou annuler votre abonnement depuis Réglages iPhone > Identifiant Apple > Abonnements.";
 "settings.pro.restore" = "Restaurer les achats";
-"settings.pro.description" = "Dans la version gratuite, vous pouvez utiliser les horaires de prière, la boussole qibla, la vue caméra (RA) et la carte des mosquées un total de 3 fois par jour. En vous abonnant à Kıble Pro, cette limite est supprimée et vous bénéficiez d'un accès illimité et sans publicité.";
+"settings.pro.description" = "La version gratuite peut être ouverte et utilisée 3 fois par jour. Kıble Pro supprime cette limite et toutes les publicités — un paiement unique, à vie.";
 "settings.pro.monthly_title" = "Kıble Pro Mensuel";
 "settings.pro.yearly_title" = "Kıble Pro Annuel";
 "settings.pro.per_month" = "%@ / mois";
@@ -76,7 +76,7 @@
 /* Limite d'utilisation gratuite quotidienne / Offre d'abonnement */
 "usage.banner.remaining" = "Utilisations gratuites restantes aujourd'hui : %d/%d";
 "usage.paywall.title" = "Vous avez atteint la limite gratuite du jour";
-"usage.paywall.message" = "Vous avez utilisé les fonctionnalités gratuites de Kıble Bul %d fois aujourd'hui. Abonnez-vous à Kıble Pro pour un accès illimité et sans publicité.";
+"usage.paywall.message" = "Vous avez utilisé vos %d sessions gratuites d'aujourd'hui. Obtenez Kıble Pro en un paiement unique pour un usage illimité et sans publicité.";
 "usage.paywall.reset_note" = "Vos utilisations gratuites quotidiennes se réinitialisent chaque nuit à minuit.";
 
 /* Réglages — Son de l'appel à la prière */
@@ -101,3 +101,14 @@
 "settings.about.section" = "À propos";
 "settings.about.version" = "Version";
 "settings.about.privacy" = "Politique de confidentialité";
+"settings.pro.lifetime_title" = "Kıble Pro à vie";
+"settings.pro.one_time" = "%@ · paiement unique";
+"settings.pro.lifetime_badge" = "Sans abonnement";
+"settings.pro.buy_lifetime" = "Acheter une fois";
+"settings.pro.lifetime_note" = "Paiement unique, sans renouvellement. Restaurable sur tous vos appareils avec le même identifiant Apple.";
+"settings.pro.active_lifetime" = "Kıble Pro à vie est actif — illimité et sans publicité";
+"tip.section" = "Soutenir le développeur";
+"tip.explanation" = "Kıble Bul est développé par une seule personne. Si l'app vous plaît, un petit don aide à ajouter de nouvelles fonctions. Les dons ne débloquent rien et sont entièrement facultatifs.";
+"tip.thanks.title" = "Merci !";
+"tip.thanks.message" = "Merci beaucoup pour votre soutien. Vous nous aidez à continuer d'améliorer Kıble Bul.";
+"tip.thanks.ok" = "OK";

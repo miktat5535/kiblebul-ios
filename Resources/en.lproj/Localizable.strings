@@ -54,7 +54,7 @@
 "settings.pro.active" = "Your subscription is active — ad-free";
 "settings.pro.manage" = "You can manage or cancel your subscription from iPhone Settings > Apple ID > Subscriptions.";
 "settings.pro.restore" = "Restore Purchases";
-"settings.pro.description" = "In the free version you can use prayer times, the qibla compass, the camera (AR) view, and the mosque map a total of 3 times per day. Subscribing to Kıble Pro removes this limit and gives you unlimited, ad-free access.";
+"settings.pro.description" = "The free version can be opened and used 3 times a day. Kıble Pro removes this limit and all ads — a one-time payment, yours forever.";
 "settings.pro.monthly_title" = "Kıble Pro Monthly";
 "settings.pro.yearly_title" = "Kıble Pro Yearly";
 "settings.pro.per_month" = "%@ / month";
@@ -76,7 +76,7 @@
 /* Free daily usage / Paywall */
 "usage.banner.remaining" = "Free uses remaining today: %d/%d";
 "usage.paywall.title" = "You've reached today's free limit";
-"usage.paywall.message" = "You've used Kıble Bul's free features %d times today. Subscribe to Kıble Pro for unlimited, ad-free access.";
+"usage.paywall.message" = "You've used today's %d free sessions. Get Kıble Pro with a one-time payment for unlimited, ad-free use.";
 "usage.paywall.reset_note" = "Your free daily uses reset every night at midnight.";
 
 /* Settings — Adhan Sound */
@@ -101,3 +101,14 @@
 "settings.about.section" = "About";
 "settings.about.version" = "Version";
 "settings.about.privacy" = "Privacy Policy";
+"settings.pro.lifetime_title" = "Kıble Pro Lifetime";
+"settings.pro.one_time" = "%@ · one-time payment";
+"settings.pro.lifetime_badge" = "No subscription";
+"settings.pro.buy_lifetime" = "Buy Once";
+"settings.pro.lifetime_note" = "One-time payment, never renews. Restore it on all your devices with the same Apple ID.";
+"settings.pro.active_lifetime" = "Kıble Pro Lifetime is active — unlimited and ad-free";
+"tip.section" = "Support the Developer";
+"tip.explanation" = "Kıble Bul is built by a single developer. If you like it, a small tip helps bring new features. Tips don't unlock anything and are completely optional.";
+"tip.thanks.title" = "Thank you!";
+"tip.thanks.message" = "Thank you so much for your support. You're helping us keep improving Kıble Bul.";
+"tip.thanks.ok" = "OK";

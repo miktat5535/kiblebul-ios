@@ -54,7 +54,7 @@
 "settings.pro.active" = "اشتراكك نشط — استخدام بدون إعلانات";
 "settings.pro.manage" = "يمكنك إدارة اشتراكك أو إلغاءه من إعدادات iPhone > Apple ID > الاشتراكات.";
 "settings.pro.restore" = "استعادة المشتريات";
-"settings.pro.description" = "في النسخة المجانية يمكنك استخدام أوقات الصلاة وبوصلة القبلة وشاشة الكاميرا (AR) وخريطة المساجد 3 مرات يوميًا كحد إجمالي. عند الاشتراك في Kıble Pro يُزال هذا الحد وتحصل على استخدام غير محدود وبدون إعلانات.";
+"settings.pro.description" = "يمكنك فتح النسخة المجانية واستخدامها 3 مرات يوميًا. يزيل Kıble Pro هذا الحد وجميع الإعلانات — دفعة واحدة مدى الحياة.";
 "settings.pro.monthly_title" = "Kıble Pro شهري";
 "settings.pro.yearly_title" = "Kıble Pro سنوي";
 "settings.pro.per_month" = "%@ / شهريًا";
@@ -76,7 +76,7 @@
 /* حد الاستخدام اليومي المجاني / شاشة الاشتراك */
 "usage.banner.remaining" = "استخداماتك المجانية المتبقية اليوم: %d/%d";
 "usage.paywall.title" = "لقد استهلكت حد الاستخدام المجاني اليوم";
-"usage.paywall.message" = "لقد استخدمت ميزات Kıble Bul المجانية %d مرات اليوم. يمكنك الاشتراك في Kıble Pro للحصول على استخدام غير محدود وبدون إعلانات.";
+"usage.paywall.message" = "لقد استخدمت جلساتك المجانية الـ %d لهذا اليوم. احصل على Kıble Pro بدفعة واحدة لاستخدام غير محدود وبدون إعلانات.";
 "usage.paywall.reset_note" = "يتجدد حد استخدامك المجاني اليومي كل ليلة عند منتصف الليل.";
 
 /* الإعدادات — صوت الأذان */
@@ -101,3 +101,14 @@
 "settings.about.section" = "حول";
 "settings.about.version" = "الإصدار";
 "settings.about.privacy" = "سياسة الخصوصية";
+"settings.pro.lifetime_title" = "Kıble Pro مدى الحياة";
+"settings.pro.one_time" = "%@ · دفعة واحدة";
+"settings.pro.lifetime_badge" = "بدون اشتراك";
+"settings.pro.buy_lifetime" = "شراء مرة واحدة";
+"settings.pro.lifetime_note" = "دفعة واحدة لا تتجدد تلقائيًا. يمكنك استعادتها على جميع أجهزتك بنفس معرّف Apple.";
+"settings.pro.active_lifetime" = "Kıble Pro مدى الحياة مفعّل — استخدام غير محدود وبدون إعلانات";
+"tip.section" = "ادعم المطوّر";
+"tip.explanation" = "يطوّر Kıble Bul مطوّر واحد. إن أعجبك التطبيق فإن دعمًا بسيطًا يساعد في إضافة ميزات جديدة. الدعم لا يفتح أي ميزة وهو اختياري تمامًا.";
+"tip.thanks.title" = "جزاك الله خيرًا!";
+"tip.thanks.message" = "شكرًا جزيلًا لدعمك. أنت تساعدنا على مواصلة تطوير Kıble Bul.";
+"tip.thanks.ok" = "حسنًا";

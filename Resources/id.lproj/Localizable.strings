@@ -54,7 +54,7 @@
 "settings.pro.active" = "Langganan Anda aktif — bebas iklan";
 "settings.pro.manage" = "Anda dapat mengelola atau membatalkan langganan melalui Pengaturan iPhone > ID Apple > Langganan.";
 "settings.pro.restore" = "Pulihkan Pembelian";
-"settings.pro.description" = "Pada versi gratis, Anda dapat menggunakan waktu salat, kompas kiblat, tampilan kamera (AR), dan peta masjid dengan total 3 kali per hari. Dengan berlangganan Kıble Pro, batas ini dihapus dan Anda mendapatkan akses tak terbatas serta bebas iklan.";
+"settings.pro.description" = "Versi gratis dapat dibuka dan digunakan 3 kali sehari. Kıble Pro menghapus batas ini dan semua iklan — sekali bayar, selamanya.";
 "settings.pro.monthly_title" = "Kıble Pro Bulanan";
 "settings.pro.yearly_title" = "Kıble Pro Tahunan";
 "settings.pro.per_month" = "%@ / bulan";
@@ -76,7 +76,7 @@
 /* Batas penggunaan gratis harian / Penawaran langganan */
 "usage.banner.remaining" = "Sisa penggunaan gratis hari ini: %d/%d";
 "usage.paywall.title" = "Anda telah mencapai batas gratis hari ini";
-"usage.paywall.message" = "Anda telah menggunakan fitur gratis Kıble Bul %d kali hari ini. Berlangganan Kıble Pro untuk akses tak terbatas dan bebas iklan.";
+"usage.paywall.message" = "Anda sudah memakai %d sesi gratis hari ini. Dapatkan Kıble Pro dengan sekali bayar untuk penggunaan tanpa batas dan tanpa iklan.";
 "usage.paywall.reset_note" = "Penggunaan gratis harian Anda disetel ulang setiap tengah malam.";
 
 /* Pengaturan — Suara Azan */
@@ -101,3 +101,14 @@
 "settings.about.section" = "Tentang";
 "settings.about.version" = "Versi";
 "settings.about.privacy" = "Kebijakan Privasi";
+"settings.pro.lifetime_title" = "Kıble Pro Seumur Hidup";
+"settings.pro.one_time" = "%@ · sekali bayar";
+"settings.pro.lifetime_badge" = "Tanpa langganan";
+"settings.pro.buy_lifetime" = "Beli Sekali";
+"settings.pro.lifetime_note" = "Pembayaran satu kali, tidak diperpanjang otomatis. Pulihkan di semua perangkat dengan Apple ID yang sama.";
+"settings.pro.active_lifetime" = "Kıble Pro Seumur Hidup aktif — tanpa batas dan tanpa iklan";
+"tip.section" = "Dukung Pengembang";
+"tip.explanation" = "Kıble Bul dibuat oleh satu pengembang. Jika Anda menyukainya, dukungan kecil membantu menghadirkan fitur baru. Donasi tidak membuka fitur apa pun dan sepenuhnya opsional.";
+"tip.thanks.title" = "Terima kasih!";
+"tip.thanks.message" = "Terima kasih banyak atas dukungan Anda. Anda membantu kami terus mengembangkan Kıble Bul.";
+"tip.thanks.ok" = "OK";

@@ -54,7 +54,7 @@
 "settings.pro.active" = "Uw abonnement is actief — advertentievrij gebruik";
 "settings.pro.manage" = "U kunt uw abonnement beheren of opzeggen via iPhone-instellingen > Apple-ID > Abonnementen.";
 "settings.pro.restore" = "Aankopen herstellen";
-"settings.pro.description" = "In de gratis versie kunt u gebedstijden, het kibla-kompas, de camera-(AR)-weergave en de moskeekaart samen maximaal 3 keer per dag gebruiken. Met een abonnement op Kıble Pro vervalt deze limiet en krijgt u onbeperkte, advertentievrije toegang.";
+"settings.pro.description" = "De gratis versie kun je 3 keer per dag openen en gebruiken. Kıble Pro haalt deze limiet en alle advertenties weg — eenmalige betaling, voor altijd.";
 "settings.pro.monthly_title" = "Kıble Pro Maandelijks";
 "settings.pro.yearly_title" = "Kıble Pro Jaarlijks";
 "settings.pro.per_month" = "%@ / maand";
@@ -76,7 +76,7 @@
 /* Gratis dagelijkse limiet / Abonnementsaanbod */
 "usage.banner.remaining" = "Gratis gebruiken vandaag nog over: %d/%d";
 "usage.paywall.title" = "U heeft de gratis limiet van vandaag bereikt";
-"usage.paywall.message" = "U heeft de gratis functies van Kıble Bul vandaag al %d keer gebruikt. Abonneer u op Kıble Pro voor onbeperkte, advertentievrije toegang.";
+"usage.paywall.message" = "Je hebt je %d gratis sessies van vandaag gebruikt. Neem Kıble Pro met een eenmalige betaling voor onbeperkt, advertentievrij gebruik.";
 "usage.paywall.reset_note" = "Uw gratis dagelijkse gebruiken worden elke nacht om middernacht gereset.";
 
 /* Instellingen — Ezan-geluid */
@@ -101,3 +101,14 @@
 "settings.about.section" = "Over";
 "settings.about.version" = "Versie";
 "settings.about.privacy" = "Privacybeleid";
+"settings.pro.lifetime_title" = "Kıble Pro Levenslang";
+"settings.pro.one_time" = "%@ · eenmalige betaling";
+"settings.pro.lifetime_badge" = "Geen abonnement";
+"settings.pro.buy_lifetime" = "Eenmalig kopen";
+"settings.pro.lifetime_note" = "Eenmalige betaling, wordt niet verlengd. Herstel op al je apparaten met dezelfde Apple ID.";
+"settings.pro.active_lifetime" = "Kıble Pro Levenslang is actief — onbeperkt en zonder advertenties";
+"tip.section" = "Steun de ontwikkelaar";
+"tip.explanation" = "Kıble Bul wordt door één ontwikkelaar gemaakt. Vind je het goed, dan helpt een kleine fooi om nieuwe functies toe te voegen. Fooien ontgrendelen niets en zijn volledig vrijwillig.";
+"tip.thanks.title" = "Dank je wel!";
+"tip.thanks.message" = "Heel erg bedankt voor je steun. Je helpt ons Kıble Bul te blijven verbeteren.";
+"tip.thanks.ok" = "OK";

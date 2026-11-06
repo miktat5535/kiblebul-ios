@@ -54,7 +54,7 @@
 "settings.pro.active" = "آپ کی رکنیت فعال ہے — بغیر اشتہار استعمال";
 "settings.pro.manage" = "آپ اپنی رکنیت کو iPhone ترتیبات > Apple ID > رکنیتیں سے منظم یا منسوخ کر سکتے ہیں۔";
 "settings.pro.restore" = "خریداریاں بحال کریں";
-"settings.pro.description" = "مفت ورژن میں آپ نماز کے اوقات، قبلہ قطب نما، کیمرہ (AR) ویو، اور مساجد کا نقشہ دن میں مجموعی طور پر 3 بار استعمال کر سکتے ہیں۔ Kıble Pro کی رکنیت لینے پر یہ حد ختم ہو جاتی ہے اور آپ کو غیر محدود، بغیر اشتہار کے رسائی ملتی ہے۔";
+"settings.pro.description" = "مفت ورژن کو روزانہ 3 بار کھول کر استعمال کیا جا سکتا ہے۔ Kıble Pro یہ حد اور تمام اشتہارات ختم کر دیتا ہے — ایک ہی بار ادائیگی، ہمیشہ کے لیے۔";
 "settings.pro.monthly_title" = "Kıble Pro ماہانہ";
 "settings.pro.yearly_title" = "Kıble Pro سالانہ";
 "settings.pro.per_month" = "%@ / ماہ";
@@ -76,7 +76,7 @@
 /* روزانہ مفت استعمال کی حد / سبسکرپشن آفر */
 "usage.banner.remaining" = "آج باقی مفت استعمال کی حق: %d/%d";
 "usage.paywall.title" = "آج کی مفت حد ختم ہو گئی ہے";
-"usage.paywall.message" = "آپ نے آج Kıble Bul کی مفت خصوصیات %d بار استعمال کر لی ہیں۔ غیر محدود اور بغیر اشتہار کے رسائی کے لیے Kıble Pro کی رکنیت لیں۔";
+"usage.paywall.message" = "آپ آج کے %d مفت سیشن استعمال کر چکے ہیں۔ لامحدود اور اشتہار سے پاک استعمال کے لیے ایک بار ادائیگی سے Kıble Pro حاصل کریں۔";
 "usage.paywall.reset_note" = "آپ کی روزانہ مفت استعمال کی حد ہر رات 12 بجے دوبارہ مقرر ہو جاتی ہے۔";
 
 /* ترتیبات — اذان کی آواز */
@@ -101,3 +101,14 @@
 "settings.about.section" = "تعارف";
 "settings.about.version" = "ورژن";
 "settings.about.privacy" = "رازداری کی پالیسی";
+"settings.pro.lifetime_title" = "Kıble Pro تاحیات";
+"settings.pro.one_time" = "%@ · ایک بار ادائیگی";
+"settings.pro.lifetime_badge" = "کوئی سبسکرپشن نہیں";
+"settings.pro.buy_lifetime" = "ایک بار خریدیں";
+"settings.pro.lifetime_note" = "ایک بار کی ادائیگی، خودکار تجدید نہیں ہوتی۔ اسی Apple ID سے تمام آلات پر بحال کریں۔";
+"settings.pro.active_lifetime" = "Kıble Pro تاحیات فعال ہے — لامحدود اور اشتہار سے پاک";
+"tip.section" = "ڈیولپر کی مدد کریں";
+"tip.explanation" = "Kıble Bul ایک ہی ڈیولپر بناتا ہے۔ اگر آپ کو پسند ہے تو چھوٹی سی مدد نئی خصوصیات لانے میں معاون ہے۔ عطیہ کوئی خصوصیت نہیں کھولتا اور مکمل طور پر اختیاری ہے۔";
+"tip.thanks.title" = "جزاک اللہ!";
+"tip.thanks.message" = "آپ کی مدد کا بہت شکریہ۔ آپ Kıble Bul کو بہتر بنانے میں ہماری مدد کر رہے ہیں۔";
+"tip.thanks.ok" = "ٹھیک ہے";

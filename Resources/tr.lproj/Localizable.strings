@@ -54,7 +54,7 @@
 "settings.pro.active" = "Aboneliğiniz aktif — reklamsız kullanım";
 "settings.pro.manage" = "Aboneliğinizi iPhone Ayarlar > Apple Kimliği > Abonelikler bölümünden yönetebilir veya iptal edebilirsiniz.";
 "settings.pro.restore" = "Satın Almaları Geri Yükle";
-"settings.pro.description" = "Ücretsiz kullanımda namaz vakitleri, kıble pusulası, kamera (AR) ve cami haritası özelliklerini günde toplam 3 kez kullanabilirsiniz. Kıble Pro'ya abone olduğunuzda bu sınır kalkar; reklamsız ve sınırsız kullanırsınız.";
+"settings.pro.description" = "Ücretsiz sürümde uygulamayı günde 3 kez açıp kullanabilirsiniz. Kıble Pro ile bu sınır ve tüm reklamlar kalkar — tek seferlik ödeme ile ömür boyu.";
 "settings.pro.monthly_title" = "Kıble Pro Aylık";
 "settings.pro.yearly_title" = "Kıble Pro Yıllık";
 "settings.pro.per_month" = "%@ / ay";
@@ -76,7 +76,7 @@
 /* Ücretsiz kullanım hakkı / Paywall */
 "usage.banner.remaining" = "Bugün kalan ücretsiz kullanım hakkınız: %d/%d";
 "usage.paywall.title" = "Günlük kullanım hakkınız doldu";
-"usage.paywall.message" = "Kıble Bul'u bugün ücretsiz olarak %d kez kullandınız. Sınırsız ve reklamsız kullanmak için Kıble Pro'ya abone olabilirsiniz.";
+"usage.paywall.message" = "Bugünkü %d ücretsiz kullanım hakkınız doldu. Kıble Pro'yu tek seferlik ödemeyle alarak sınırsız ve reklamsız kullanabilirsiniz.";
 "usage.paywall.reset_note" = "Ücretsiz kullanım hakkınız her gün gece yarısı yenilenir.";
 
 /* Ayarlar — Ezan Sesi */
@@ -101,3 +101,14 @@
 "settings.about.section" = "Hakkında";
 "settings.about.version" = "Sürüm";
 "settings.about.privacy" = "Gizlilik Politikası";
+"settings.pro.lifetime_title" = "Kıble Pro Ömür Boyu";
+"settings.pro.one_time" = "%@ · tek seferlik ödeme";
+"settings.pro.lifetime_badge" = "Abonelik yok";
+"settings.pro.buy_lifetime" = "Tek Seferlik Satın Al";
+"settings.pro.lifetime_note" = "Tek seferlik ödemedir, otomatik yenilenmez. Aynı Apple Kimliği ile tüm cihazlarınızda geri yükleyebilirsiniz.";
+"settings.pro.active_lifetime" = "Kıble Pro ömür boyu aktif — sınırsız ve reklamsız";
+"tip.section" = "Geliştiriciyi Destekle";
+"tip.explanation" = "Kıble Bul'u tek kişi geliştiriyor. Beğendiyseniz küçük bir destekle yeni özelliklerin gelmesine katkı sağlayabilirsiniz. Bağış hiçbir özelliği açmaz, tamamen isteğe bağlıdır.";
+"tip.thanks.title" = "Allah razı olsun!";
+"tip.thanks.message" = "Desteğiniz için çok teşekkür ederiz. Kıble Bul'u geliştirmeye devam etmemize yardımcı oluyorsunuz.";
+"tip.thanks.ok" = "Tamam";
