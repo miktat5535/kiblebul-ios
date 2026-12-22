@@ -92,6 +92,10 @@ workflows:
         script: |
           B=com.miktat55.kiblebul
           APP=$(find dd/Build/Products -maxdepth 2 -name KibleBul.app | head -1)
+          # Testler uygulamayı normal modda açtığı için izin penceresi asılı kalıyor; cihazı sıfırla.
+          xcrun simctl shutdown $DEV || true
+          xcrun simctl erase $DEV
+          xcrun simctl bootstatus $DEV -b
           xcrun simctl status_bar $DEV override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcrun simctl install $DEV "$APP"
           # Uygulama bir kez açılmadan izin kaydı oluşmuyor; önce aç, sonra izin ver.
@@ -106,11 +110,14 @@ workflows:
             cek $L-imsakiye $D -sekme 2
             cek $L-ayarlar $D -sekme 4
           done
-          cek tr-kamera -AppleLanguages "(tr)" -sekme 0 -yon 145 -kamera
           cek tr-camiler -AppleLanguages "(tr)" -sekme 3
+          sleep 25; xcrun simctl io $DEV screenshot cikti/tr-camiler.png
           cek tr-ayarlar-pro -AppleLanguages "(tr)" -sekme 4 -pro -theme night
           xcrun simctl ui $DEV appearance dark
           cek tr-koyu-imsakiye -AppleLanguages "(tr)" -sekme 2
           cek tr-koyu-pusula -AppleLanguages "(tr)" -sekme 0 -yon 120
+          xcrun simctl ui $DEV appearance light
+          # Kamera izni verilemediği için pencere açılır; en sonda kalsın.
+          cek tr-kamera -AppleLanguages "(tr)" -sekme 0 -yon 145 -kamera
     artifacts:
       - cikti/*
