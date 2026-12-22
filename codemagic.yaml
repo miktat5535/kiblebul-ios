@@ -91,6 +91,8 @@ workflows:
       - name: Ekran görüntüleri
         script: |
           B=com.miktat55.kiblebul
+          # Sıfırlanan simülatör UTC'ye dönüyor; görüntülerde Türkiye saati görünsün.
+          export SIMCTL_CHILD_TZ=Europe/Istanbul
           APP=$(find dd/Build/Products -maxdepth 2 -name KibleBul.app | head -1)
           # Testler uygulamayı normal modda açtığı için izin penceresi asılı kalıyor; cihazı sıfırla.
           xcrun simctl shutdown $DEV || true
@@ -101,7 +103,9 @@ workflows:
           # Uygulama bir kez açılmadan izin kaydı oluşmuyor; önce aç, sonra izin ver.
           xcrun simctl launch $DEV $B -demo; sleep 8; xcrun simctl terminate $DEV $B || true
           xcrun simctl privacy $DEV grant location $B
-          cek() { ad=$1; shift; xcrun simctl terminate $DEV $B 2>/dev/null || true; xcrun simctl launch $DEV $B -demo "$@" > /dev/null; sleep 9; xcrun simctl io $DEV screenshot cikti/$ad.png; }
+          # Sıfırlamadan sonraki ilk açılışlar yavaş; ısınsın.
+          xcrun simctl launch $DEV $B -demo; sleep 45
+          cek() { ad=$1; shift; xcrun simctl terminate $DEV $B 2>/dev/null || true; xcrun simctl launch $DEV $B -demo "$@" > /dev/null; sleep 9; xcrun simctl io $DEV screenshot cikti/$ad.png; if [ $(stat -f%z cikti/$ad.png) -lt 120000 ]; then sleep 15; xcrun simctl io $DEV screenshot cikti/$ad.png; fi; }
           for L in tr en de ar; do
             D="-AppleLanguages ($L) -AppleLocale $L"
             cek $L-pusula $D -sekme 0 -yon 120

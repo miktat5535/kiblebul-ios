@@ -38,6 +38,7 @@
 /* Prayer names */
 "prayer.fajr" = "Fajr";
 "prayer.sunrise" = "Sunrise";
+"prayer.sunrise_short" = "Sunrise";
 "prayer.dhuhr" = "Dhuhr";
 "prayer.asr" = "Asr";
 "prayer.maghrib" = "Maghrib";

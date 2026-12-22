@@ -38,6 +38,7 @@
 /* أسماء الصلوات */
 "prayer.fajr" = "الفجر";
 "prayer.sunrise" = "الشروق";
+"prayer.sunrise_short" = "الشروق";
 "prayer.dhuhr" = "الظهر";
 "prayer.asr" = "العصر";
 "prayer.maghrib" = "المغرب";

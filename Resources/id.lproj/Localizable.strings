@@ -38,6 +38,7 @@
 /* Nama Waktu Salat */
 "prayer.fajr" = "Subuh";
 "prayer.sunrise" = "Terbit Matahari";
+"prayer.sunrise_short" = "Terbit";
 "prayer.dhuhr" = "Zuhur";
 "prayer.asr" = "Asar";
 "prayer.maghrib" = "Magrib";

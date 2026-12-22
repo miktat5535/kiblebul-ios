@@ -38,6 +38,7 @@
 /* Vakit isimleri */
 "prayer.fajr" = "İmsak";
 "prayer.sunrise" = "Güneş";
+"prayer.sunrise_short" = "Güneş";
 "prayer.dhuhr" = "Öğle";
 "prayer.asr" = "İkindi";
 "prayer.maghrib" = "Akşam";

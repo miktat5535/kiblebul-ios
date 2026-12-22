@@ -38,6 +38,7 @@
 /* Gebedsnamen */
 "prayer.fajr" = "Fajr";
 "prayer.sunrise" = "Zonsopkomst";
+"prayer.sunrise_short" = "Opkomst";
 "prayer.dhuhr" = "Dhuhr";
 "prayer.asr" = "Asr";
 "prayer.maghrib" = "Maghrib";

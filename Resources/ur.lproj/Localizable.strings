@@ -38,6 +38,7 @@
 /* نمازوں کے نام */
 "prayer.fajr" = "فجر";
 "prayer.sunrise" = "طلوعِ آفتاب";
+"prayer.sunrise_short" = "طلوع";
 "prayer.dhuhr" = "ظہر";
 "prayer.asr" = "عصر";
 "prayer.maghrib" = "مغرب";

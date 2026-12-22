@@ -38,6 +38,7 @@
 /* Названия намазов */
 "prayer.fajr" = "Фаджр";
 "prayer.sunrise" = "Восход солнца";
+"prayer.sunrise_short" = "Восход";
 "prayer.dhuhr" = "Зухр";
 "prayer.asr" = "Аср";
 "prayer.maghrib" = "Магриб";

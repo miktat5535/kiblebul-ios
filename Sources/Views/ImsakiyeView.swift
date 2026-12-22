@@ -207,7 +207,7 @@ struct ImsakiyeTable: View {
             HStack(spacing: 2) {
                 Text("imsakiye.day").frame(maxWidth: .infinity, alignment: .leading)
                 ForEach(Prayer.allCases, id: \.self) { prayer in
-                    Text(prayer.localizedName)
+                    Text(prayer == .sunrise ? NSLocalizedString("prayer.sunrise_short", comment: "") : prayer.localizedName)
                         .foregroundStyle(isKey(prayer) ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
                         .frame(maxWidth: .infinity)
                 }
