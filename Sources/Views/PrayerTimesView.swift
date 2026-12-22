@@ -1,4 +1,5 @@
 import CoreLocation
+import Combine
 import SwiftUI
 
 /// Bulunduğunuz konuma göre günün namaz vakitlerini ve bir sonraki vakte

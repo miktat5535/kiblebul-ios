@@ -27,6 +27,7 @@ final class LocationManager: NSObject, ObservableObject {
         authorizationStatus = manager.authorizationStatus
         #if DEBUG
         if DemoMode.isOn {
+            manager.delegate = nil
             authorizationStatus = .authorizedWhenInUse
             location = CLLocationCoordinate2D(latitude: 41.0082, longitude: 28.9784)
             heading = DemoMode.heading
@@ -52,6 +53,9 @@ final class LocationManager: NSObject, ObservableObject {
     }
 
     func start() {
+        #if DEBUG
+        if DemoMode.isOn { return }
+        #endif
         manager.startUpdatingLocation()
         if CLLocationManager.headingAvailable() {
             manager.startUpdatingHeading()

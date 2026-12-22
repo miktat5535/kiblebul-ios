@@ -2,7 +2,8 @@
 #
 # Kod imzalama, Codemagic'te KALICI olarak saklanan kimliklerle yapılır:
 #   - Sertifika:  kiblebul_distribution_2026      (Apple Distribution)
-#   - Profil:     kiblebul_appstore_profile_2026  (App Store, com.miktat55.kiblebul)
+#   - Profil:     kiblebul_appstore_14            (App Store, com.miktat55.kiblebul)
+#   - Profil:     kiblebul_widget_appstore_14     (App Store, com.miktat55.kiblebul.widget)
 #
 # Bu sayede her derlemede Apple'da yeni sertifika oluşturulmaz; Apple'ın
 # "en fazla 3 dağıtım sertifikası" sınırına takılma sorunu ortadan kalkar.
@@ -93,8 +94,10 @@ workflows:
           APP=$(find dd/Build/Products -maxdepth 2 -name KibleBul.app | head -1)
           xcrun simctl status_bar $DEV override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcrun simctl install $DEV "$APP"
-          xcrun simctl privacy $DEV grant location $B || true
-          cek() { ad=$1; shift; xcrun simctl terminate $DEV $B 2>/dev/null || true; xcrun simctl launch $DEV $B -demo "$@" > /dev/null; sleep 6; xcrun simctl io $DEV screenshot cikti/$ad.png; }
+          # Uygulama bir kez açılmadan izin kaydı oluşmuyor; önce aç, sonra izin ver.
+          xcrun simctl launch $DEV $B -demo; sleep 8; xcrun simctl terminate $DEV $B || true
+          xcrun simctl privacy $DEV grant location $B
+          cek() { ad=$1; shift; xcrun simctl terminate $DEV $B 2>/dev/null || true; xcrun simctl launch $DEV $B -demo "$@" > /dev/null; sleep 9; xcrun simctl io $DEV screenshot cikti/$ad.png; }
           for L in tr en de ar; do
             D="-AppleLanguages ($L) -AppleLocale $L"
             cek $L-pusula $D -sekme 0 -yon 120
@@ -103,6 +106,7 @@ workflows:
             cek $L-imsakiye $D -sekme 2
             cek $L-ayarlar $D -sekme 4
           done
+          cek tr-kamera -AppleLanguages "(tr)" -sekme 0 -yon 145 -kamera
           cek tr-camiler -AppleLanguages "(tr)" -sekme 3
           cek tr-ayarlar-pro -AppleLanguages "(tr)" -sekme 4 -pro -theme night
           xcrun simctl ui $DEV appearance dark
