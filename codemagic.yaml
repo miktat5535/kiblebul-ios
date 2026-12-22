@@ -20,7 +20,8 @@ workflows:
         XCODE_SCHEME: "KibleBul"
       ios_signing:
         provisioning_profiles:
-          - kiblebul_appstore_profile_2026
+          - kiblebul_appstore_14
+          - kiblebul_widget_appstore_14
         certificates:
           - kiblebul_distribution_2026
     integrations:
@@ -64,3 +65,48 @@ workflows:
         auth: integration
         submit_to_testflight: true
         submit_to_app_store: false
+
+  # İmzasız denetim: simülatörde testleri çalıştırır ve her ekranın görüntüsünü alır.
+  ios-denetim:
+    name: Kıble Bul denetim (simülatör)
+    max_build_duration: 40
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Proje oluştur
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Testler
+        script: |
+          set -o pipefail
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[(r,x) for r,v in d.items() if 'iOS' in r for x in v if 'Pro Max' in x['name']];print(sorted(c,key=lambda t:t[0])[-1][1]['udid'])")
+          echo "DEV=$DEV" >> $CM_ENV
+          xcrun simctl boot $DEV || true
+          mkdir -p cikti
+          xcodebuild test -project KibleBul.xcodeproj -scheme KibleBul -destination "id=$DEV" -derivedDataPath dd CODE_SIGNING_ALLOWED=NO > cikti/test.log 2>&1 || { grep -E "error:|failed" cikti/test.log | sort -u | head -60; exit 1; }
+          grep -E "warning:|Executed" cikti/test.log | grep -v SourcePackages | sort -u | head -60
+      - name: Ekran görüntüleri
+        script: |
+          B=com.miktat55.kiblebul
+          APP=$(find dd/Build/Products -maxdepth 2 -name KibleBul.app | head -1)
+          xcrun simctl status_bar $DEV override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl install $DEV "$APP"
+          xcrun simctl privacy $DEV grant location $B || true
+          cek() { ad=$1; shift; xcrun simctl terminate $DEV $B 2>/dev/null || true; xcrun simctl launch $DEV $B -demo "$@" > /dev/null; sleep 6; xcrun simctl io $DEV screenshot cikti/$ad.png; }
+          for L in tr en de ar; do
+            D="-AppleLanguages ($L) -AppleLocale $L"
+            cek $L-pusula $D -sekme 0 -yon 120
+            cek $L-pusula-dogru $D -sekme 0 -yon 151.6
+            cek $L-vakitler $D -sekme 1
+            cek $L-imsakiye $D -sekme 2
+            cek $L-ayarlar $D -sekme 4
+          done
+          cek tr-camiler -AppleLanguages "(tr)" -sekme 3
+          cek tr-ayarlar-pro -AppleLanguages "(tr)" -sekme 4 -pro -theme night
+          xcrun simctl ui $DEV appearance dark
+          cek tr-koyu-imsakiye -AppleLanguages "(tr)" -sekme 2
+          cek tr-koyu-pusula -AppleLanguages "(tr)" -sekme 0 -yon 120
+    artifacts:
+      - cikti/*

@@ -3,103 +3,102 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var storeManager: StoreManager
-    @EnvironmentObject private var adsManager: AdsManager
     @StateObject private var locationManager = LocationManager()
+    @ObservedObject private var adhanPlayer = AdhanPlayer.shared
 
-    @State private var didShowLaunchInterstitial = false
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.emerald.rawValue
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.requestReview) private var requestReview
+    @State private var selectedTab = ContentView.initialTab
+
+    private static var initialTab: Int {
+        #if DEBUG
+        return DemoMode.tab
+        #else
+        return 0
+        #endif
+    }
+
+    private var theme: AppTheme { .active(raw: themeRaw, isPro: storeManager.isProActive) }
 
     var body: some View {
-        // ÖNEMLİ: Banner reklam, TabView'in ÜZERİNE bindirilmez.
-        //
-        // Daha önce `.safeAreaInset(edge: .bottom)` ile TabView'e ekleniyordu.
-        // SwiftUI bu durumda banner'ı sekme çubuğunun tam üstüne, onu
-        // kaplayacak şekilde yerleştiriyor; reklam hiç yüklenmese bile
-        // (boş bir UIView olarak) sekme çubuğuna gelen tüm dokunuşları
-        // yutuyordu. Sonuç: yalnızca ilk sekme (Pusula) görünüyor, hiçbir
-        // sekmeye basılamıyordu. Banner'ı VStack ile sekme çubuğunun ALTINA
-        // alarak bu çakışma tamamen ortadan kalkar.
         VStack(spacing: 0) {
-            // Pusula, Namaz Vakitleri, Kamera (AR) ve Camiler sekmeleri
-            // ücretsiz kullanıcılar için ortak bir günlük kullanım hakkı
-            // havuzunu paylaşır (bkz. `UsageGatedContainer`,
-            // `DailyUsageLimiter`). Ayarlar sekmesi bu sınıra dahil değildir
-            // — abone olma/geri yükleme her zaman erişilebilir olmalı.
-            TabView {
-                UsageGatedContainer { CompassView() }
-                    .tabItem { Label("tab.compass", systemImage: "location.north.circle") }
+            if adhanPlayer.isPlaying { adhanBar }
 
-                UsageGatedContainer { PrayerTimesView() }
-                    .tabItem { Label("tab.prayer_times", systemImage: "clock") }
-
-                UsageGatedContainer { CameraARView() }
-                    .tabItem { Label("tab.camera", systemImage: "camera") }
-
-                UsageGatedContainer { MosqueMapView() }
-                    .tabItem { Label("tab.mosques", systemImage: "map") }
-
+            TabView(selection: $selectedTab) {
+                CompassView()
+                    .tabItem { Label("tab.compass", systemImage: "location.north.circle") }.tag(0)
+                PrayerTimesView()
+                    .tabItem { Label("tab.prayer_times", systemImage: "clock") }.tag(1)
+                ImsakiyeView()
+                    .tabItem { Label("tab.imsakiye", systemImage: "moon.stars") }.tag(2)
+                MosqueMapView()
+                    .tabItem { Label("tab.mosques", systemImage: "map") }.tag(3)
                 SettingsView()
-                    .tabItem { Label("tab.settings", systemImage: "gearshape") }
+                    .tabItem { Label("tab.settings", systemImage: "gearshape") }.tag(4)
             }
-
-            BannerAdView(show: !storeManager.isProActive)
         }
+        .tint(theme.color)
         .environmentObject(locationManager)
+        .task {
+            await NotificationManager.migrateIfNeeded()
+            refreshNotifications()
+        }
         .onAppear {
             locationManager.requestPermission()
-            showLaunchInterstitialOnce()
             askForReviewIfAppropriate()
         }
-        .onChange(of: storeManager.isProActive) { _, isPro in
-            adsManager.updateProStatus(isPro)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { refreshNotifications() }
         }
+        .onChange(of: locationManager.location?.latitude) { _, _ in refreshNotifications() }
+    }
+
+    private var adhanBar: some View {
+        HStack {
+            Label("adhan.playing", systemImage: "speaker.wave.2.fill")
+                .font(.subheadline.weight(.semibold))
+            Spacer()
+            Button("common.stop") { adhanPlayer.stop() }
+                .font(.subheadline.weight(.semibold))
+                .buttonStyle(.bordered)
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.regularMaterial)
+    }
+
+    private func refreshNotifications() {
+        guard let location = locationManager.location else { return }
+        NotificationManager.refresh(for: location)
     }
 
     /// Uygulamayı en az 3 farklı günde açmış kullanıcıdan, sürüm başına en
-    /// fazla bir kez App Store değerlendirmesi ister (Apple ayrıca yılda 3
-    /// gösterimle sınırlar). Mağazada değerlendirme sayısı görünürlüğü artırır.
+    /// fazla bir kez App Store değerlendirmesi ister.
     private func askForReviewIfAppropriate() {
+        #if DEBUG
+        if DemoMode.isOn { return }
+        #endif
         let defaults = UserDefaults.standard
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        let today = formatter.string(from: Date())
+        formatter.dateFormat = "yyyy-MM-dd"
 
         var days = Set(defaults.stringArray(forKey: "review.openDays") ?? [])
-        days.insert(today)
+        days.insert(formatter.string(from: Date()))
         defaults.set(Array(days.sorted().suffix(10)), forKey: "review.openDays")
 
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         guard days.count >= 3, defaults.string(forKey: "review.askedVersion") != version else { return }
-        defaults.set(version, forKey: "review.askedVersion")
 
-        // Açılış reklamıyla çakışmasın diye biraz geç gösterilir.
         DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+            guard !AdhanPlayer.shared.isPlaying else { return }
+            defaults.set(version, forKey: "review.askedVersion")
             requestReview()
-        }
-    }
-
-    /// Kullanıcı isteği: açılışta AdMob geçiş (interstitial) reklamı.
-    /// Aynı oturumda yalnızca bir kez tetiklenir; `AdsManager` içindeki
-    /// sıklık sınırı (varsayılan 4 saat) ayrıca açılışlar arasında da uygulanır.
-    private func showLaunchInterstitialOnce() {
-        guard !didShowLaunchInterstitial else { return }
-        didShowLaunchInterstitial = true
-
-        // Reklamın, ilk ekran tamamen göründükten hemen sonra çıkması için
-        // kısa bir gecikme — aniden üstüne binmesin diye.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-            let rootViewController = UIApplication.shared.connectedScenes
-                .compactMap { ($0 as? UIWindowScene)?.keyWindow }
-                .first?.rootViewController
-            adsManager.showInterstitialIfAppropriate(from: rootViewController)
         }
     }
 }
 
 #Preview {
-    ContentView()
-        .environmentObject(StoreManager())
-        .environmentObject(AdsManager())
-        .environmentObject(DailyUsageLimiter())
+    ContentView().environmentObject(StoreManager())
 }

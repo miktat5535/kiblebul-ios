@@ -32,10 +32,15 @@ enum Prayer: String, CaseIterable {
 /// Kendi astronomik formülümüzü yazmak yerine, yaygın olarak kullanılan ve
 /// iyi test edilmiş açık kaynak "Adhan" kütüphanesini (batoulapps/Adhan)
 /// kullanıyoruz. Hesaplama yöntemi olarak Türkiye/Diyanet parametreleri
-/// (.turkey) seçildi — Android sürümüyle tutarlı olması için. Bu hesaplama
+/// (.turkey) seçildi. Bu hesaplama
 /// yöntemi, uygulama dili ne olursa olsun (bkz. Localizable.strings)
 /// değişmez — sadece vakit isimlerinin gösterildiği dil değişir.
 enum PrayerTimeCalculator {
+
+    struct NamedTime {
+        let prayer: Prayer
+        let date: Date
+    }
 
     struct DailyTimes {
         let fajr: Date
@@ -46,40 +51,51 @@ enum PrayerTimeCalculator {
         let isha: Date
 
         /// Bildirim planlamak ve listelemek için vakit → tarih eşlemesi.
-        var namedTimes: [(prayer: Prayer, date: Date)] {
+        var namedTimes: [NamedTime] {
             [
-                (.fajr, fajr),
-                (.sunrise, sunrise),
-                (.dhuhr, dhuhr),
-                (.asr, asr),
-                (.maghrib, maghrib),
-                (.isha, isha),
+                NamedTime(prayer: .fajr, date: fajr),
+                NamedTime(prayer: .sunrise, date: sunrise),
+                NamedTime(prayer: .dhuhr, date: dhuhr),
+                NamedTime(prayer: .asr, date: asr),
+                NamedTime(prayer: .maghrib, date: maghrib),
+                NamedTime(prayer: .isha, date: isha),
             ]
         }
     }
 
+    /// Verilen günün vakitleri. Ramazan 2027 boyunca, bir il merkezinin
+    /// yakınındaysa imsakiyedeki resmî saatler kullanılır; böylece Vakitler,
+    /// İmsakiye, bildirimler ve widget hep aynı saati gösterir.
     static func calculate(for date: Date, at coordinate: CLLocationCoordinate2D) -> DailyTimes? {
+        if let official = RamadanCalendar.officialTimes(for: date, near: coordinate) {
+            return official
+        }
+        return astronomical(for: date, at: coordinate)
+    }
+
+    /// Yalnızca astronomik hesap (cihazda, internetsiz).
+    static func astronomical(for date: Date, at coordinate: CLLocationCoordinate2D) -> DailyTimes? {
         let coordinates = Coordinates(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        let components = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: date)
 
-        var components = Calendar(identifier: .gregorian).dateComponents(
-            [.year, .month, .day], from: date
-        )
-        components.calendar = Calendar(identifier: .gregorian)
-
+        // Diyanet takvimi ikindide asr-ı evveli esas alır; Adhan'da bunun
+        // karşılığı `.shafi` gölge oranıdır. `.hanafi` (asr-ı sânî) ikindiyi
+        // 35-60 dakika geç gösterir. -1 dakikalık ince ayar, 81 ilin Diyanet
+        // tablosuyla karşılaştırılarak bulundu (bkz. Tests).
         var params = CalculationMethod.turkey.params
-        params.madhab = .hanafi // Türkiye'de yaygın fıkhi görüş — ikindi vaktini biraz geciktirir
+        params.madhab = .shafi
+        params.adjustments.asr = -1
 
-        guard let prayerTimes = PrayerTimes(coordinates: coordinates, date: components, calculationParameters: params) else {
+        guard let times = PrayerTimes(coordinates: coordinates, date: components, calculationParameters: params) else {
             return nil
         }
-
         return DailyTimes(
-            fajr: prayerTimes.fajr,
-            sunrise: prayerTimes.sunrise,
-            dhuhr: prayerTimes.dhuhr,
-            asr: prayerTimes.asr,
-            maghrib: prayerTimes.maghrib,
-            isha: prayerTimes.isha
+            fajr: times.fajr,
+            sunrise: times.sunrise,
+            dhuhr: times.dhuhr,
+            asr: times.asr,
+            maghrib: times.maghrib,
+            isha: times.isha
         )
     }
 }

@@ -1,7 +1,6 @@
 /* Вкладки */
 "tab.compass" = "Компас";
 "tab.prayer_times" = "Время";
-"tab.camera" = "Камера";
 "tab.mosques" = "Мечети";
 "tab.settings" = "Настройки";
 
@@ -30,7 +29,7 @@
 /* Экран времени намаза */
 "prayer_times.next" = "Следующий намаз: %@";
 "prayer_times.today_section" = "Время на сегодня";
-"prayer_times.disclaimer" = "Время рассчитывается на вашем устройстве на основе вашего местоположения (турецкий / ханафитский метод). Возможны небольшие отличия в разных городах.";
+"prayer_times.disclaimer" = "Время рассчитывается на устройстве для вашего местоположения по методу, принятому в Турции. Возможна разница в одну-две минуты с официальным календарём.";
 "prayer_times.waiting_location" = "Ожидание местоположения";
 "prayer_times.waiting_location_detail" = "Для расчёта времени намаза требуется разрешение на геолокацию. После предоставления разрешения время появится автоматически.";
 "prayer_times.request_permission" = "Запросить разрешение на геолокацию";
@@ -51,64 +50,76 @@
 /* Настройки — Kıble Pro */
 "settings.title" = "Настройки";
 "settings.pro.section" = "Kıble Bul Pro";
-"settings.pro.active" = "Ваша подписка активна — использование без рекламы";
+"settings.pro.active" = "Подписка активна — виджет и темы открыты";
 "settings.pro.manage" = "Вы можете управлять подпиской или отменить её в Настройках iPhone > Apple ID > Подписки.";
 "settings.pro.restore" = "Восстановить покупки";
-"settings.pro.description" = "Бесплатную версию можно открывать и использовать 3 раза в день. Kıble Pro снимает это ограничение и убирает всю рекламу — разовый платёж навсегда.";
-"settings.pro.monthly_title" = "Kıble Pro Ежемесячно";
-"settings.pro.yearly_title" = "Kıble Pro Ежегодно";
-"settings.pro.per_month" = "%@ / месяц";
-"settings.pro.per_year" = "%@ / год";
+"settings.pro.description" = "Kıble Bul бесплатен и без рекламы. Kıble Pro открывает две дополнительные функции и поддерживает разработку.";
 "settings.pro.price_loading" = "Загрузка цены…";
 "settings.pro.price_unavailable" = "Не удалось загрузить цену. Проверьте подключение к интернету и повторите попытку.";
-"settings.pro.subscribe_monthly" = "Оформить месячную подписку";
-"settings.pro.subscribe_yearly" = "Оформить годовую подписку";
 "settings.pro.retry" = "Повторить попытку";
-"settings.pro.savings_badge" = "Лучшая цена";
-"settings.pro.legal_disclaimer" = "Оплата будет списана с вашего аккаунта Apple ID при подтверждении покупки. Подписка продлевается автоматически, если не отменена как минимум за 24 часа до окончания текущего периода; плата за продление списывается в течение 24 часов до окончания периода. Вы можете управлять подпиской или отключить автопродление в любое время в Настройках iPhone > Apple ID > Подписки.";
 "settings.pro.eula" = "Условия использования (EULA)";
-"settings.pro.privacy" = "Политика конфиденциальности";
 "settings.pro.purchase_pending" = "Покупка ожидает подтверждения (например, ограничения «Экранного времени»).";
 "settings.pro.purchase_failed" = "Не удалось завершить покупку: %@";
-"settings.pro.unavailable" = "Подписка сейчас недоступна, попробуйте позже.";
 "settings.pro.restore_failed" = "Не удалось восстановить покупки: %@";
-
-/* Дневной лимит бесплатных использований / Предложение подписки */
-"usage.banner.remaining" = "Осталось бесплатных использований сегодня: %d/%d";
-"usage.paywall.title" = "Вы достигли сегодняшнего бесплатного лимита";
-"usage.paywall.message" = "Вы использовали сегодняшние %d бесплатных сеанса. Получите Kıble Pro разовым платежом для неограниченного использования без рекламы.";
-"usage.paywall.reset_note" = "Ваш бесплатный дневной лимит обновляется каждую ночь в полночь.";
-
-/* Настройки — Звук азана */
-"settings.ezan_sound.section" = "Звук азана";
-"settings.ezan_sound.enable" = "Воспроизводить азан";
-"settings.ezan_sound.style" = "Чтец / Makam";
-"settings.ezan_sound.explanation" = "При наступлении времени намаза вместо звука уведомления воспроизводится настоящий азан (полностью, если приложение открыто, первые 30 секунд — если закрыто).";
-"settings.ezan_sound.style.classic" = "Классический";
-"settings.ezan_sound.style.hicaz" = "Макам Хиджаз";
-"settings.ezan_sound.style.saba" = "Макам Саба";
-"settings.ezan_sound.style.rast" = "Макам Раст";
 
 /* Настройки — Уведомления */
 "settings.notifications.section" = "Уведомления о времени намаза";
 "settings.notifications.toggle" = "Включить уведомления";
 "settings.notifications.permission_denied" = "В разрешении на уведомления отказано. Вы можете включить его в Настройках iPhone > Уведомления > Kıble Bul.";
-"settings.notifications.location_pending" = "Местоположение пока недоступно. Повторите попытку после его определения.";
-"settings.notifications.scheduled" = "Уведомления о времени намаза запланированы на ближайшие 7 дней.";
-"settings.notifications.privacy_note" = "Уведомления рассчитываются только на вашем устройстве; ваше местоположение никогда не отправляется на сервер.";
+"settings.notifications.location_pending" = "Ожидание местоположения. После определения уведомления настроятся автоматически.";
+"settings.notifications.privacy_note" = "Уведомления рассчитываются и планируются на устройстве; интернет не нужен.";
 
 /* Настройки — О приложении */
 "settings.about.section" = "О приложении";
 "settings.about.version" = "Версия";
 "settings.about.privacy" = "Политика конфиденциальности";
-"settings.pro.lifetime_title" = "Kıble Pro навсегда";
 "settings.pro.one_time" = "%@ · разовый платёж";
-"settings.pro.lifetime_badge" = "Без подписки";
 "settings.pro.buy_lifetime" = "Купить один раз";
 "settings.pro.lifetime_note" = "Разовый платёж, не продлевается автоматически. Восстанавливается на всех устройствах с тем же Apple ID.";
-"settings.pro.active_lifetime" = "Kıble Pro навсегда активен — без ограничений и рекламы";
+"settings.pro.active_lifetime" = "Kıble Pro активен навсегда. Спасибо!";
 "tip.section" = "Поддержать разработчика";
 "tip.explanation" = "Kıble Bul делает один разработчик. Если приложение вам нравится, небольшая поддержка поможет добавить новые функции. Пожертвования ничего не открывают и полностью добровольны.";
 "tip.thanks.title" = "Спасибо!";
 "tip.thanks.message" = "Большое спасибо за вашу поддержку. Вы помогаете нам развивать Kıble Bul.";
 "tip.thanks.ok" = "OK";
+"tab.imsakiye" = "Рамадан";
+"imsakiye.title" = "Расписание Рамадана";
+"imsakiye.days_left" = "До Рамадана дней: %d";
+"imsakiye.until_iftar" = "До ифтара";
+"imsakiye.until_imsak" = "До начала поста";
+"imsakiye.ended" = "Рамадан 2027 завершён. Ид мубарак!";
+"imsakiye.change" = "Изменить";
+"imsakiye.choose_city" = "Выберите город";
+"imsakiye.search" = "Поиск города";
+"imsakiye.current_location" = "Моё местоположение";
+"imsakiye.day" = "День";
+"imsakiye.share" = "Поделиться";
+"imsakiye.source_official" = "Время для центров городов соответствует календарю Диянета Турции на 2027 год. В районах возможна разница в несколько минут. Это не официальное приложение Диянета.";
+"imsakiye.source_calculated" = "Время рассчитывается на устройстве для вашего местоположения. Начало Рамадана может отличаться в разных странах; следуйте местному календарю.";
+"compass.aligned" = "Вы обращены к кибле";
+"compass.camera" = "Найти с камерой";
+"common.close" = "Закрыть";
+"common.stop" = "Стоп";
+"mosques.directions" = "Маршрут";
+"settings.notifications.sound" = "Звук уведомления";
+"settings.notifications.sound_adhan" = "Азан";
+"settings.notifications.sound_short" = "Короткий сигнал";
+"settings.notifications.prayers" = "Для каких намазов?";
+"settings.notifications.preview" = "Прослушать азан";
+"settings.notifications.sound_note" = "Когда приложение закрыто, звучат первые 27 секунд азана, когда открыто — азан полностью.";
+"notification.reopen" = "Откройте Kıble Bul один раз, чтобы и дальше получать уведомления.";
+"adhan.playing" = "Звучит азан";
+"settings.about.adhan_credit" = "Запись азана: Aaqib Azeez (CC0, Wikimedia Commons)";
+"theme.section" = "Цветовая тема";
+"theme.emerald" = "Изумруд";
+"theme.night" = "Ночной синий";
+"theme.rose" = "Роза";
+"theme.amber" = "Янтарь";
+"theme.violet" = "Фиолетовый";
+"settings.pro.feature_widget" = "Виджет времени намаза на экране «Домой»";
+"settings.pro.feature_themes" = "4 дополнительные цветовые темы";
+"settings.pro.widget_howto" = "Чтобы добавить виджет, удерживайте пустое место на экране «Домой», нажмите «Изменить» > «Добавить виджет» и выберите Kıble Bul.";
+"widget.name" = "Время намаза";
+"widget.description" = "Следующий намаз и оставшееся время.";
+"widget.locked" = "Открыть с Kıble Pro";
+"widget.no_location" = "Откройте приложение один раз, чтобы задать место";

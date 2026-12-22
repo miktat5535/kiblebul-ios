@@ -1,14 +1,18 @@
 import Foundation
 import StoreKit
+import WidgetKit
 
 /// Kıble Bul satın almalarını (StoreKit 2) yönetir.
 ///
 /// Ürünler — App Store Connect'te birebir bu kimliklerle tanımlıdır:
 ///
-/// "Kıble Pro" yetkisi veren ürünler (günlük sınırı ve reklamları kaldırır):
+/// Uygulama tamamen ücretsiz ve reklamsızdır. "Kıble Pro" ana ekran aracını
+/// (widget) ve renk temalarını açar:
 ///   - "com.miktat55.kiblebul.pro.lifetime"  → tek seferlik (Non-Consumable)
-///   - "com.miktat55.kiblebul.pro.monthly"   → aylık abonelik
-///   - "com.miktat55.kiblebul.pro.yearly"    → yıllık abonelik
+///
+/// 1.3 ve öncesinde satılan abonelikler artık satılmaz, ama abonesi varsa
+/// Pro yetkisi tanınmaya devam eder:
+///   - "com.miktat55.kiblebul.pro.monthly" / "com.miktat55.kiblebul.pro.yearly"
 ///
 /// Bağış ("Destek ol") ürünleri — hiçbir özellik açmaz, Tüketilebilir (Consumable):
 ///   - "com.miktat55.kiblebul.tip.small"
@@ -33,14 +37,12 @@ final class StoreManager: ObservableObject {
         [proLifetimeProductID, proMonthlyProductID, proYearlyProductID]
     }
 
-    private static var allProductIDs: [String] { proProductIDs + tipProductIDs }
+    private static var allProductIDs: [String] { [proLifetimeProductID] + tipProductIDs }
 
     @Published private(set) var isProActive = false
     /// Pro yetkisi tek seferlik satın almadan geliyorsa `true` (abonelik yönetimi metni gösterilmez).
     @Published private(set) var hasLifetime = false
     @Published private(set) var lifetimeProduct: Product?
-    @Published private(set) var monthlyProduct: Product?
-    @Published private(set) var yearlyProduct: Product?
     /// Bağış ürünleri, fiyata göre artan sırada.
     @Published private(set) var tipProducts: [Product] = []
     @Published private(set) var isLoadingProducts = false
@@ -62,10 +64,6 @@ final class StoreManager: ObservableObject {
         transactionListenerTask?.cancel()
     }
 
-    var hasAnyProProduct: Bool {
-        lifetimeProduct != nil || monthlyProduct != nil || yearlyProduct != nil
-    }
-
     // MARK: - Ürünleri yükleme
 
     func loadProducts() async {
@@ -74,8 +72,6 @@ final class StoreManager: ObservableObject {
         do {
             let products = try await Product.products(for: Self.allProductIDs)
             lifetimeProduct = products.first(where: { $0.id == Self.proLifetimeProductID })
-            monthlyProduct = products.first(where: { $0.id == Self.proMonthlyProductID })
-            yearlyProduct = products.first(where: { $0.id == Self.proYearlyProductID })
             tipProducts = products
                 .filter { Self.tipProductIDs.contains($0.id) }
                 .sorted { $0.price < $1.price }
@@ -152,8 +148,15 @@ final class StoreManager: ObservableObject {
                 }
             }
         }
+        #if DEBUG
+        if DemoMode.isPro { active = true; lifetime = true }
+        #endif
         isProActive = active
         hasLifetime = lifetime
+        if SharedStore.isPro != active {
+            SharedStore.isPro = active
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 
     private func listenForTransactionUpdates() -> Task<Void, Never> {

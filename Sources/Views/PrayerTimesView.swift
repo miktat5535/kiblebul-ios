@@ -3,15 +3,12 @@ import SwiftUI
 
 /// Bulunduğunuz konuma göre günün namaz vakitlerini ve bir sonraki vakte
 /// kalan süreyi gösterir. Hesaplama tamamen cihazda, Adhan kütüphanesiyle
-/// (Türkiye / Hanefî) yapılır — internet gerekmez.
+/// (Türkiye) yapılır — internet gerekmez.
 struct PrayerTimesView: View {
     @EnvironmentObject private var locationManager: LocationManager
 
     @State private var now = Date()
 
-    /// Uygulama ön plandayken tam uzunlukta ezan sesi çalındığında aynı
-    /// vaktin tekrar tekrar tetiklenmemesi için işaretlenen kimlikler.
-    @State private var firedAdhanIdentifiers: Set<String> = []
 
     private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -95,7 +92,13 @@ struct PrayerTimesView: View {
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 32)
                         Button("prayer_times.request_permission") {
-                            locationManager.requestPermission()
+                            // İzin bir kez reddedildiyse iOS tekrar sormaz; Ayarlar'ı aç.
+                            if [.denied, .restricted].contains(locationManager.authorizationStatus),
+                               let url = URL(string: UIApplication.openSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            } else {
+                                locationManager.requestPermission()
+                            }
                         }
                         .buttonStyle(.borderedProminent)
                     }
@@ -105,24 +108,6 @@ struct PrayerTimesView: View {
         }
         .onReceive(ticker) { value in
             now = value
-            triggerAdhanIfNeeded()
-        }
-    }
-
-    /// Uygulama ön plandayken tam vakti geçen bir namaz olup olmadığını
-    /// kontrol eder; varsa ve kullanıcı ezan sesini açtıysa tam uzunlukta
-    /// gerçek ezan sesini çalar. Bildirimler (arka plan/kapalıyken) ayrıca
-    /// `NotificationManager` üzerinden, iOS'un 30 saniyelik sınırına tabi
-    /// kısaltılmış sesle çalışır — bu ikisi birbirini tamamlar.
-    private func triggerAdhanIfNeeded() {
-        guard EzanSoundSettings.isEnabled, let rows = todayRows else { return }
-        for row in rows where row.prayer != .sunrise {
-            let elapsed = now.timeIntervalSince(row.date)
-            guard elapsed >= 0, elapsed < 2 else { continue }
-            let identifier = "\(row.prayer.rawValue)-\(Int(row.date.timeIntervalSince1970))"
-            guard !firedAdhanIdentifiers.contains(identifier) else { continue }
-            firedAdhanIdentifiers.insert(identifier)
-            AdhanPlayer.shared.playFullAdhan(style: EzanSoundSettings.style)
         }
     }
 

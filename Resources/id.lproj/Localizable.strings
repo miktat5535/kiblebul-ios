@@ -1,7 +1,6 @@
 /* Tab */
 "tab.compass" = "Kompas";
 "tab.prayer_times" = "Waktu Salat";
-"tab.camera" = "Kamera";
 "tab.mosques" = "Masjid";
 "tab.settings" = "Pengaturan";
 
@@ -30,7 +29,7 @@
 /* Layar Waktu Salat */
 "prayer_times.next" = "Salat berikutnya: %@";
 "prayer_times.today_section" = "Waktu Hari Ini";
-"prayer_times.disclaimer" = "Waktu dihitung di perangkat Anda berdasarkan lokasi Anda (metode Turki / Hanafi). Perbedaan kecil dapat terjadi antar kota.";
+"prayer_times.disclaimer" = "Waktu dihitung di perangkat Anda sesuai lokasi dengan metode yang digunakan di Turki. Bisa berbeda satu-dua menit dari kalender resmi.";
 "prayer_times.waiting_location" = "Menunggu Lokasi";
 "prayer_times.waiting_location_detail" = "Izin lokasi diperlukan untuk menghitung waktu salat. Waktu akan muncul secara otomatis setelah izin diberikan.";
 "prayer_times.request_permission" = "Minta Izin Lokasi";
@@ -51,64 +50,76 @@
 /* Pengaturan — Kıble Pro */
 "settings.title" = "Pengaturan";
 "settings.pro.section" = "Kıble Bul Pro";
-"settings.pro.active" = "Langganan Anda aktif — bebas iklan";
+"settings.pro.active" = "Langganan Anda aktif — widget dan tema terbuka";
 "settings.pro.manage" = "Anda dapat mengelola atau membatalkan langganan melalui Pengaturan iPhone > ID Apple > Langganan.";
 "settings.pro.restore" = "Pulihkan Pembelian";
-"settings.pro.description" = "Versi gratis dapat dibuka dan digunakan 3 kali sehari. Kıble Pro menghapus batas ini dan semua iklan — sekali bayar, selamanya.";
-"settings.pro.monthly_title" = "Kıble Pro Bulanan";
-"settings.pro.yearly_title" = "Kıble Pro Tahunan";
-"settings.pro.per_month" = "%@ / bulan";
-"settings.pro.per_year" = "%@ / tahun";
+"settings.pro.description" = "Kıble Bul gratis dan tanpa iklan. Kıble Pro membuka dua fitur tambahan dan mendukung pengembangan.";
 "settings.pro.price_loading" = "Memuat harga…";
 "settings.pro.price_unavailable" = "Harga tidak dapat dimuat saat ini. Periksa koneksi internet Anda dan coba lagi.";
-"settings.pro.subscribe_monthly" = "Berlangganan Bulanan";
-"settings.pro.subscribe_yearly" = "Berlangganan Tahunan";
 "settings.pro.retry" = "Coba Lagi";
-"settings.pro.savings_badge" = "Paling Hemat";
-"settings.pro.legal_disclaimer" = "Pembayaran akan dibebankan ke akun ID Apple Anda saat pembelian dikonfirmasi. Langganan diperpanjang secara otomatis kecuali dibatalkan setidaknya 24 jam sebelum akhir periode berjalan; biaya perpanjangan dibebankan dalam 24 jam sebelum akhir periode. Anda dapat mengelola langganan atau menonaktifkan perpanjangan otomatis kapan saja melalui Pengaturan iPhone > ID Apple > Langganan.";
 "settings.pro.eula" = "Ketentuan Penggunaan (EULA)";
-"settings.pro.privacy" = "Kebijakan Privasi";
 "settings.pro.purchase_pending" = "Pembelian menunggu persetujuan (mis. batasan Screen Time).";
 "settings.pro.purchase_failed" = "Pembelian tidak dapat diselesaikan: %@";
-"settings.pro.unavailable" = "Langganan tidak tersedia saat ini, silakan coba lagi nanti.";
 "settings.pro.restore_failed" = "Pembelian tidak dapat dipulihkan: %@";
-
-/* Batas penggunaan gratis harian / Penawaran langganan */
-"usage.banner.remaining" = "Sisa penggunaan gratis hari ini: %d/%d";
-"usage.paywall.title" = "Anda telah mencapai batas gratis hari ini";
-"usage.paywall.message" = "Anda sudah memakai %d sesi gratis hari ini. Dapatkan Kıble Pro dengan sekali bayar untuk penggunaan tanpa batas dan tanpa iklan.";
-"usage.paywall.reset_note" = "Penggunaan gratis harian Anda disetel ulang setiap tengah malam.";
-
-/* Pengaturan — Suara Azan */
-"settings.ezan_sound.section" = "Suara Azan";
-"settings.ezan_sound.enable" = "Putar Azan";
-"settings.ezan_sound.style" = "Qari / Maqam";
-"settings.ezan_sound.explanation" = "Saat waktu salat tiba, azan asli diputar menggantikan suara notifikasi (penuh saat aplikasi terbuka, 30 detik pertama saat tertutup).";
-"settings.ezan_sound.style.classic" = "Klasik";
-"settings.ezan_sound.style.hicaz" = "Maqam Hijaz";
-"settings.ezan_sound.style.saba" = "Maqam Saba";
-"settings.ezan_sound.style.rast" = "Maqam Rast";
 
 /* Pengaturan — Notifikasi */
 "settings.notifications.section" = "Notifikasi Waktu Salat";
 "settings.notifications.toggle" = "Aktifkan Notifikasi";
 "settings.notifications.permission_denied" = "Izin notifikasi ditolak. Anda dapat mengaktifkannya melalui Pengaturan iPhone > Notifikasi > Kıble Bul.";
-"settings.notifications.location_pending" = "Lokasi belum tersedia. Coba lagi setelah lokasi ditemukan.";
-"settings.notifications.scheduled" = "Notifikasi waktu salat telah dijadwalkan untuk 7 hari ke depan.";
-"settings.notifications.privacy_note" = "Notifikasi hanya dihitung di perangkat Anda; lokasi Anda tidak pernah dikirim ke server mana pun.";
+"settings.notifications.location_pending" = "Menunggu lokasi Anda. Notifikasi akan diatur otomatis setelah lokasi ditemukan.";
+"settings.notifications.privacy_note" = "Notifikasi dihitung dan dijadwalkan di perangkat Anda; tanpa internet.";
 
 /* Pengaturan — Tentang */
 "settings.about.section" = "Tentang";
 "settings.about.version" = "Versi";
 "settings.about.privacy" = "Kebijakan Privasi";
-"settings.pro.lifetime_title" = "Kıble Pro Seumur Hidup";
 "settings.pro.one_time" = "%@ · sekali bayar";
-"settings.pro.lifetime_badge" = "Tanpa langganan";
 "settings.pro.buy_lifetime" = "Beli Sekali";
 "settings.pro.lifetime_note" = "Pembayaran satu kali, tidak diperpanjang otomatis. Pulihkan di semua perangkat dengan Apple ID yang sama.";
-"settings.pro.active_lifetime" = "Kıble Pro Seumur Hidup aktif — tanpa batas dan tanpa iklan";
+"settings.pro.active_lifetime" = "Kıble Pro aktif seumur hidup. Terima kasih!";
 "tip.section" = "Dukung Pengembang";
 "tip.explanation" = "Kıble Bul dibuat oleh satu pengembang. Jika Anda menyukainya, dukungan kecil membantu menghadirkan fitur baru. Donasi tidak membuka fitur apa pun dan sepenuhnya opsional.";
 "tip.thanks.title" = "Terima kasih!";
 "tip.thanks.message" = "Terima kasih banyak atas dukungan Anda. Anda membantu kami terus mengembangkan Kıble Bul.";
 "tip.thanks.ok" = "OK";
+"tab.imsakiye" = "Ramadan";
+"imsakiye.title" = "Jadwal Imsakiyah";
+"imsakiye.days_left" = "%d hari lagi menuju Ramadan";
+"imsakiye.until_iftar" = "Waktu menuju iftar";
+"imsakiye.until_imsak" = "Waktu menuju imsak";
+"imsakiye.ended" = "Ramadan 2027 telah berakhir. Selamat Idulfitri!";
+"imsakiye.change" = "Ubah";
+"imsakiye.choose_city" = "Pilih Kota";
+"imsakiye.search" = "Cari kota";
+"imsakiye.current_location" = "Lokasi saya";
+"imsakiye.day" = "Hari";
+"imsakiye.share" = "Bagikan";
+"imsakiye.source_official" = "Waktu pusat kota mengikuti kalender 2027 Diyanet Turki. Distrik dapat berbeda beberapa menit. Ini bukan aplikasi resmi Diyanet.";
+"imsakiye.source_calculated" = "Waktu dihitung di perangkat Anda sesuai lokasi. Awal Ramadan dapat berbeda di tiap negara; ikuti kalender setempat.";
+"compass.aligned" = "Anda menghadap kiblat";
+"compass.camera" = "Cari dengan kamera";
+"common.close" = "Tutup";
+"common.stop" = "Hentikan";
+"mosques.directions" = "Rute";
+"settings.notifications.sound" = "Suara notifikasi";
+"settings.notifications.sound_adhan" = "Azan";
+"settings.notifications.sound_short" = "Nada singkat";
+"settings.notifications.prayers" = "Untuk salat apa?";
+"settings.notifications.preview" = "Dengarkan azan";
+"settings.notifications.sound_note" = "Saat aplikasi ditutup, 27 detik pertama azan diputar; saat dibuka, azan lengkap.";
+"notification.reopen" = "Buka Kıble Bul sekali agar notifikasi waktu salat terus berjalan.";
+"adhan.playing" = "Azan sedang diputar";
+"settings.about.adhan_credit" = "Rekaman azan: Aaqib Azeez (CC0, Wikimedia Commons)";
+"theme.section" = "Tema Warna";
+"theme.emerald" = "Zamrud";
+"theme.night" = "Biru Malam";
+"theme.rose" = "Mawar";
+"theme.amber" = "Ambar";
+"theme.violet" = "Ungu";
+"settings.pro.feature_widget" = "Widget waktu salat di Layar Utama";
+"settings.pro.feature_themes" = "4 tema warna tambahan";
+"settings.pro.widget_howto" = "Untuk menambah widget, sentuh lama area kosong di Layar Utama, ketuk Edit > Tambah Widget, lalu pilih Kıble Bul.";
+"widget.name" = "Waktu Salat";
+"widget.description" = "Salat berikutnya dan sisa waktu.";
+"widget.locked" = "Buka dengan Kıble Pro";
+"widget.no_location" = "Buka aplikasi sekali untuk mengatur lokasi";

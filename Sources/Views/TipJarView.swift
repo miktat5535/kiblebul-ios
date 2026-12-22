@@ -42,7 +42,7 @@ struct TipJarView: View {
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
-                            .background(Color.accentColor.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
+                            .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
                         }
                         .buttonStyle(.plain)
                         .disabled(purchasingID != nil)

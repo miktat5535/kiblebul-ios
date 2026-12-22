@@ -1,7 +1,6 @@
 /* Sekmeler */
 "tab.compass" = "Pusula";
 "tab.prayer_times" = "Vakitler";
-"tab.camera" = "Kamera";
 "tab.mosques" = "Camiler";
 "tab.settings" = "Ayarlar";
 
@@ -30,7 +29,7 @@
 /* Namaz vakitleri ekranı */
 "prayer_times.next" = "Sıradaki vakit: %@";
 "prayer_times.today_section" = "Bugünün Vakitleri";
-"prayer_times.disclaimer" = "Vakitler bulunduğunuz konuma göre cihazınızda hesaplanır (Türkiye / Hanefî). Farklı şehirlerde küçük farklar olabilir.";
+"prayer_times.disclaimer" = "Vakitler konumunuza göre cihazınızda, Türkiye'de kullanılan yönteme (ikindi: asr-ı evvel) göre hesaplanır. Resmî takvimle bir iki dakika fark olabilir.";
 "prayer_times.waiting_location" = "Konum bekleniyor";
 "prayer_times.waiting_location_detail" = "Namaz vakitlerini hesaplayabilmek için konum iznine ihtiyaç var. İzin verdikten sonra vakitler otomatik gelir.";
 "prayer_times.request_permission" = "Konum İznini İste";
@@ -51,64 +50,76 @@
 /* Ayarlar — Kıble Pro */
 "settings.title" = "Ayarlar";
 "settings.pro.section" = "Kıble Bul Pro";
-"settings.pro.active" = "Aboneliğiniz aktif — reklamsız kullanım";
+"settings.pro.active" = "Aboneliğiniz aktif — widget ve temalar açık";
 "settings.pro.manage" = "Aboneliğinizi iPhone Ayarlar > Apple Kimliği > Abonelikler bölümünden yönetebilir veya iptal edebilirsiniz.";
 "settings.pro.restore" = "Satın Almaları Geri Yükle";
-"settings.pro.description" = "Ücretsiz sürümde uygulamayı günde 3 kez açıp kullanabilirsiniz. Kıble Pro ile bu sınır ve tüm reklamlar kalkar — tek seferlik ödeme ile ömür boyu.";
-"settings.pro.monthly_title" = "Kıble Pro Aylık";
-"settings.pro.yearly_title" = "Kıble Pro Yıllık";
-"settings.pro.per_month" = "%@ / ay";
-"settings.pro.per_year" = "%@ / yıl";
+"settings.pro.description" = "Kıble Bul ücretsiz ve reklamsızdır. Kıble Pro iki ek özellik açar ve geliştirmeye destek olur.";
 "settings.pro.price_loading" = "Fiyat yükleniyor…";
 "settings.pro.price_unavailable" = "Fiyat şu anda alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.";
-"settings.pro.subscribe_monthly" = "Aylık Abone Ol";
-"settings.pro.subscribe_yearly" = "Yıllık Abone Ol";
 "settings.pro.retry" = "Tekrar Dene";
-"settings.pro.savings_badge" = "En Avantajlı";
-"settings.pro.legal_disclaimer" = "Ödeme, satın almayı onayladığınızda Apple Kimliği hesabınızdan tahsil edilir. Abonelik, içinde bulunduğunuz dönem bitmeden en az 24 saat önce iptal edilmezse otomatik olarak yenilenir ve yenileme ücreti dönem bitiminden önceki 24 saat içinde alınır. Aboneliğinizi iPhone Ayarlar > Apple Kimliği > Abonelikler bölümünden istediğiniz zaman yönetebilir veya otomatik yenilemeyi kapatabilirsiniz.";
 "settings.pro.eula" = "Kullanım Koşulları (EULA)";
-"settings.pro.privacy" = "Gizlilik Politikası";
 "settings.pro.purchase_pending" = "Satın alma onay bekliyor (ör. Ekran Zamanı izni).";
 "settings.pro.purchase_failed" = "Satın alma tamamlanamadı: %@";
-"settings.pro.unavailable" = "Abonelik şu anda kullanılamıyor, lütfen daha sonra tekrar deneyin.";
 "settings.pro.restore_failed" = "Satın almalar geri yüklenemedi: %@";
-
-/* Ücretsiz kullanım hakkı / Paywall */
-"usage.banner.remaining" = "Bugün kalan ücretsiz kullanım hakkınız: %d/%d";
-"usage.paywall.title" = "Günlük kullanım hakkınız doldu";
-"usage.paywall.message" = "Bugünkü %d ücretsiz kullanım hakkınız doldu. Kıble Pro'yu tek seferlik ödemeyle alarak sınırsız ve reklamsız kullanabilirsiniz.";
-"usage.paywall.reset_note" = "Ücretsiz kullanım hakkınız her gün gece yarısı yenilenir.";
-
-/* Ayarlar — Ezan Sesi */
-"settings.ezan_sound.section" = "Ezan Sesi";
-"settings.ezan_sound.enable" = "Ezan Sesini Çal";
-"settings.ezan_sound.style" = "Okuyuş / Makam";
-"settings.ezan_sound.explanation" = "Vakit girdiğinde bildirim yerine gerçek ezan sesi çalınır (uygulama açıkken tam uzunlukta, kapalıyken ilk 30 saniyesi).";
-"settings.ezan_sound.style.classic" = "Klasik";
-"settings.ezan_sound.style.hicaz" = "Hicaz Makamı";
-"settings.ezan_sound.style.saba" = "Saba Makamı";
-"settings.ezan_sound.style.rast" = "Rast Makamı";
 
 /* Ayarlar — Bildirimler */
 "settings.notifications.section" = "Ezan Vakti Bildirimleri";
 "settings.notifications.toggle" = "Bildirimleri Aç";
 "settings.notifications.permission_denied" = "Bildirim izni verilmedi. iPhone Ayarlar > Bildirimler > Kıble Bul bölümünden açabilirsiniz.";
-"settings.notifications.location_pending" = "Konum henüz alınamadı. Konum bulunduktan sonra tekrar deneyin.";
-"settings.notifications.scheduled" = "Önümüzdeki 7 gün için vakit bildirimleri kuruldu.";
-"settings.notifications.privacy_note" = "Bildirimler yalnızca cihazınızda hesaplanır; konumunuz hiçbir sunucuya gönderilmez.";
+"settings.notifications.location_pending" = "Konum bekleniyor. Konum bulununca bildirimler kendiliğinden kurulur.";
+"settings.notifications.privacy_note" = "Bildirimler cihazınızda hesaplanır ve kurulur; internet gerekmez.";
 
 /* Ayarlar — Hakkında */
 "settings.about.section" = "Hakkında";
 "settings.about.version" = "Sürüm";
 "settings.about.privacy" = "Gizlilik Politikası";
-"settings.pro.lifetime_title" = "Kıble Pro Ömür Boyu";
 "settings.pro.one_time" = "%@ · tek seferlik ödeme";
-"settings.pro.lifetime_badge" = "Abonelik yok";
 "settings.pro.buy_lifetime" = "Tek Seferlik Satın Al";
 "settings.pro.lifetime_note" = "Tek seferlik ödemedir, otomatik yenilenmez. Aynı Apple Kimliği ile tüm cihazlarınızda geri yükleyebilirsiniz.";
-"settings.pro.active_lifetime" = "Kıble Pro ömür boyu aktif — sınırsız ve reklamsız";
+"settings.pro.active_lifetime" = "Kıble Pro ömür boyu aktif. Teşekkürler!";
 "tip.section" = "Geliştiriciyi Destekle";
 "tip.explanation" = "Kıble Bul'u tek kişi geliştiriyor. Beğendiyseniz küçük bir destekle yeni özelliklerin gelmesine katkı sağlayabilirsiniz. Bağış hiçbir özelliği açmaz, tamamen isteğe bağlıdır.";
 "tip.thanks.title" = "Allah razı olsun!";
 "tip.thanks.message" = "Desteğiniz için çok teşekkür ederiz. Kıble Bul'u geliştirmeye devam etmemize yardımcı oluyorsunuz.";
 "tip.thanks.ok" = "Tamam";
+"tab.imsakiye" = "İmsakiye";
+"imsakiye.title" = "Ramazan İmsakiyesi";
+"imsakiye.days_left" = "Ramazan'a %d gün kaldı";
+"imsakiye.until_iftar" = "İftara kalan süre";
+"imsakiye.until_imsak" = "İmsaka kalan süre";
+"imsakiye.ended" = "Ramazan 2027 sona erdi. Hayırlı bayramlar!";
+"imsakiye.change" = "Değiştir";
+"imsakiye.choose_city" = "Şehir Seç";
+"imsakiye.search" = "Şehir ara";
+"imsakiye.current_location" = "Bulunduğum konum";
+"imsakiye.day" = "Gün";
+"imsakiye.share" = "Paylaş";
+"imsakiye.source_official" = "İl merkezi saatleri, Diyanet İşleri Başkanlığı'nın 2027 takvimiyle karşılaştırılarak hazırlanmıştır. İlçelerde birkaç dakika fark olabilir. Bu uygulama resmî bir Diyanet uygulaması değildir.";
+"imsakiye.source_calculated" = "Saatler konumunuza göre cihazınızda hesaplanır. Ramazan'ın başlangıcı bulunduğunuz ülkeye göre değişebilir; yerel takviminizi esas alın.";
+"compass.aligned" = "Kıbleye döndünüz";
+"compass.camera" = "Kamera ile bul";
+"common.close" = "Kapat";
+"common.stop" = "Durdur";
+"mosques.directions" = "Yol Tarifi";
+"settings.notifications.sound" = "Bildirim sesi";
+"settings.notifications.sound_adhan" = "Ezan";
+"settings.notifications.sound_short" = "Kısa uyarı";
+"settings.notifications.prayers" = "Hangi vakitlerde?";
+"settings.notifications.preview" = "Ezanı dinle";
+"settings.notifications.sound_note" = "Uygulama kapalıyken ezanın ilk 27 saniyesi, açıkken tamamı okunur.";
+"notification.reopen" = "Vakit bildirimlerinin devam etmesi için Kıble Bul'u bir kez açın.";
+"adhan.playing" = "Ezan okunuyor";
+"settings.about.adhan_credit" = "Ezan kaydı: Aaqib Azeez (CC0, Wikimedia Commons)";
+"theme.section" = "Renk Teması";
+"theme.emerald" = "Zümrüt";
+"theme.night" = "Gece Mavisi";
+"theme.rose" = "Gül";
+"theme.amber" = "Kehribar";
+"theme.violet" = "Mor";
+"settings.pro.feature_widget" = "Ana ekranda namaz vakti aracı";
+"settings.pro.feature_themes" = "4 ek renk teması";
+"settings.pro.widget_howto" = "Aracı eklemek için ana ekranda boş bir yere basılı tutun, Düzenle > Araç Takımı Ekle'ye dokunun ve Kıble Bul'u seçin.";
+"widget.name" = "Namaz Vakti";
+"widget.description" = "Sıradaki vakit ve kalan süre.";
+"widget.locked" = "Kıble Pro ile açılır";
+"widget.no_location" = "Konum için uygulamayı bir kez açın";

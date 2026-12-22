@@ -13,15 +13,19 @@ struct MosqueMapView: View {
     @State private var errorMessage: String?
     @State private var cameraPosition: MapCameraPosition = .automatic
     @State private var didCenterOnUser = false
+    @State private var selectedID: Int64?
+
+    private var selectedMosque: Mosque? { mosques.first { $0.id == selectedID } }
 
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
-                Map(position: $cameraPosition) {
+                Map(position: $cameraPosition, selection: $selectedID) {
                     UserAnnotation()
                     ForEach(mosques) { mosque in
                         Marker(mosque.name, systemImage: "building.columns.fill", coordinate: mosque.coordinate)
                             .tint(.green)
+                            .tag(mosque.id)
                     }
                 }
                 .mapControls {
@@ -40,6 +44,8 @@ struct MosqueMapView: View {
                         .padding()
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
                         .padding(.bottom, 24)
+                } else if let selectedMosque {
+                    directionsCard(selectedMosque)
                 } else if !mosques.isEmpty {
                     Text(String(format: NSLocalizedString("mosques.count", comment: "%d cami bulundu"), mosques.count))
                         .font(.footnote)
@@ -105,9 +111,34 @@ struct MosqueMapView: View {
         }
     }
 
+    private func directionsCard(_ mosque: Mosque) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(mosque.name).font(.headline).lineLimit(2)
+                Text(verbatim: String(format: "%.1f km", mosque.distanceKm))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button {
+                let item = MKMapItem(placemark: MKPlacemark(coordinate: mosque.coordinate))
+                item.name = mosque.name
+                item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking])
+            } label: {
+                Label("mosques.directions", systemImage: "figure.walk")
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding()
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+        .padding(.horizontal)
+        .padding(.bottom, 30)
+    }
+
     private func searchNearbyMosques(around coordinate: CLLocationCoordinate2D) async {
         isLoading = true
         errorMessage = nil
+        selectedID = nil
         defer { isLoading = false }
 
         do {

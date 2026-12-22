@@ -1,7 +1,6 @@
 /* Tabbladen */
 "tab.compass" = "Kompas";
 "tab.prayer_times" = "Tijden";
-"tab.camera" = "Camera";
 "tab.mosques" = "Moskeeën";
 "tab.settings" = "Instellingen";
 
@@ -30,7 +29,7 @@
 /* Gebedstijdenscherm */
 "prayer_times.next" = "Volgend gebed: %@";
 "prayer_times.today_section" = "Tijden van vandaag";
-"prayer_times.disclaimer" = "De tijden worden op uw apparaat berekend op basis van uw locatie (Turkije / hanafitische methode). Er kunnen kleine verschillen zijn per stad.";
+"prayer_times.disclaimer" = "De tijden worden op uw apparaat berekend volgens de in Turkije gebruikelijke methode. Een verschil van een à twee minuten is mogelijk.";
 "prayer_times.waiting_location" = "Wachten op locatie";
 "prayer_times.waiting_location_detail" = "Locatietoestemming is nodig om gebedstijden te berekenen. De tijden verschijnen automatisch zodra u toestemming geeft.";
 "prayer_times.request_permission" = "Locatietoestemming aanvragen";
@@ -51,64 +50,76 @@
 /* Instellingen — Kıble Pro */
 "settings.title" = "Instellingen";
 "settings.pro.section" = "Kıble Bul Pro";
-"settings.pro.active" = "Uw abonnement is actief — advertentievrij gebruik";
+"settings.pro.active" = "Uw abonnement is actief — widget en thema's ontgrendeld";
 "settings.pro.manage" = "U kunt uw abonnement beheren of opzeggen via iPhone-instellingen > Apple-ID > Abonnementen.";
 "settings.pro.restore" = "Aankopen herstellen";
-"settings.pro.description" = "De gratis versie kun je 3 keer per dag openen en gebruiken. Kıble Pro haalt deze limiet en alle advertenties weg — eenmalige betaling, voor altijd.";
-"settings.pro.monthly_title" = "Kıble Pro Maandelijks";
-"settings.pro.yearly_title" = "Kıble Pro Jaarlijks";
-"settings.pro.per_month" = "%@ / maand";
-"settings.pro.per_year" = "%@ / jaar";
+"settings.pro.description" = "Kıble Bul is gratis en zonder advertenties. Kıble Pro ontgrendelt twee extra's en steunt de ontwikkeling.";
 "settings.pro.price_loading" = "Prijs laden…";
 "settings.pro.price_unavailable" = "De prijs kon nu niet worden geladen. Controleer uw internetverbinding en probeer het opnieuw.";
-"settings.pro.subscribe_monthly" = "Maandelijks abonneren";
-"settings.pro.subscribe_yearly" = "Jaarlijks abonneren";
 "settings.pro.retry" = "Opnieuw proberen";
-"settings.pro.savings_badge" = "Beste keuze";
-"settings.pro.legal_disclaimer" = "Betaling wordt in rekening gebracht op uw Apple-ID-account zodra u de aankoop bevestigt. Het abonnement wordt automatisch verlengd, tenzij het minstens 24 uur voor het einde van de huidige periode wordt opgezegd; de verlengingskosten worden binnen 24 uur vóór het einde van de periode in rekening gebracht. U kunt uw abonnement op elk moment beheren of automatische verlenging uitschakelen via iPhone-instellingen > Apple-ID > Abonnementen.";
 "settings.pro.eula" = "Gebruiksvoorwaarden (EULA)";
-"settings.pro.privacy" = "Privacybeleid";
 "settings.pro.purchase_pending" = "Aankoop wacht op goedkeuring (bijv. Schermtijd-beperkingen).";
 "settings.pro.purchase_failed" = "Aankoop kon niet worden voltooid: %@";
-"settings.pro.unavailable" = "Abonnement is nu niet beschikbaar, probeer het later opnieuw.";
 "settings.pro.restore_failed" = "Aankopen konden niet worden hersteld: %@";
-
-/* Gratis dagelijkse limiet / Abonnementsaanbod */
-"usage.banner.remaining" = "Gratis gebruiken vandaag nog over: %d/%d";
-"usage.paywall.title" = "U heeft de gratis limiet van vandaag bereikt";
-"usage.paywall.message" = "Je hebt je %d gratis sessies van vandaag gebruikt. Neem Kıble Pro met een eenmalige betaling voor onbeperkt, advertentievrij gebruik.";
-"usage.paywall.reset_note" = "Uw gratis dagelijkse gebruiken worden elke nacht om middernacht gereset.";
-
-/* Instellingen — Ezan-geluid */
-"settings.ezan_sound.section" = "Ezan-geluid";
-"settings.ezan_sound.enable" = "Ezan afspelen";
-"settings.ezan_sound.style" = "Voordrager / Maqam";
-"settings.ezan_sound.explanation" = "Wanneer een gebedstijd begint, wordt in plaats van het meldingsgeluid een echte ezan afgespeeld (volledig wanneer de app open is, de eerste 30 seconden wanneer deze gesloten is).";
-"settings.ezan_sound.style.classic" = "Klassiek";
-"settings.ezan_sound.style.hicaz" = "Hijaz-maqam";
-"settings.ezan_sound.style.saba" = "Saba-maqam";
-"settings.ezan_sound.style.rast" = "Rast-maqam";
 
 /* Instellingen — Meldingen */
 "settings.notifications.section" = "Gebedstijdmeldingen";
 "settings.notifications.toggle" = "Meldingen inschakelen";
 "settings.notifications.permission_denied" = "Meldingstoestemming is geweigerd. U kunt dit inschakelen via iPhone-instellingen > Meldingen > Kıble Bul.";
-"settings.notifications.location_pending" = "Locatie is nog niet beschikbaar. Probeer het opnieuw zodra de locatie is gevonden.";
-"settings.notifications.scheduled" = "Gebedstijdmeldingen zijn ingesteld voor de komende 7 dagen.";
-"settings.notifications.privacy_note" = "Meldingen worden alleen op uw apparaat berekend; uw locatie wordt nooit naar een server verzonden.";
+"settings.notifications.location_pending" = "Wachten op uw locatie. Daarna worden de meldingen automatisch ingesteld.";
+"settings.notifications.privacy_note" = "Meldingen worden op uw apparaat berekend en gepland; geen internet nodig.";
 
 /* Instellingen — Over */
 "settings.about.section" = "Over";
 "settings.about.version" = "Versie";
 "settings.about.privacy" = "Privacybeleid";
-"settings.pro.lifetime_title" = "Kıble Pro Levenslang";
 "settings.pro.one_time" = "%@ · eenmalige betaling";
-"settings.pro.lifetime_badge" = "Geen abonnement";
 "settings.pro.buy_lifetime" = "Eenmalig kopen";
 "settings.pro.lifetime_note" = "Eenmalige betaling, wordt niet verlengd. Herstel op al je apparaten met dezelfde Apple ID.";
-"settings.pro.active_lifetime" = "Kıble Pro Levenslang is actief — onbeperkt en zonder advertenties";
+"settings.pro.active_lifetime" = "Kıble Pro is levenslang actief. Bedankt!";
 "tip.section" = "Steun de ontwikkelaar";
 "tip.explanation" = "Kıble Bul wordt door één ontwikkelaar gemaakt. Vind je het goed, dan helpt een kleine fooi om nieuwe functies toe te voegen. Fooien ontgrendelen niets en zijn volledig vrijwillig.";
 "tip.thanks.title" = "Dank je wel!";
 "tip.thanks.message" = "Heel erg bedankt voor je steun. Je helpt ons Kıble Bul te blijven verbeteren.";
 "tip.thanks.ok" = "OK";
+"tab.imsakiye" = "Ramadan";
+"imsakiye.title" = "Ramadankalender";
+"imsakiye.days_left" = "Nog %d dagen tot Ramadan";
+"imsakiye.until_iftar" = "Tijd tot iftar";
+"imsakiye.until_imsak" = "Tijd tot begin van het vasten";
+"imsakiye.ended" = "Ramadan 2027 is afgelopen. Eid Mubarak!";
+"imsakiye.change" = "Wijzigen";
+"imsakiye.choose_city" = "Kies een stad";
+"imsakiye.search" = "Stad zoeken";
+"imsakiye.current_location" = "Mijn locatie";
+"imsakiye.day" = "Dag";
+"imsakiye.share" = "Delen";
+"imsakiye.source_official" = "De tijden voor stadscentra volgen de kalender 2027 van de Turkse Diyanet. In districten zijn enkele minuten verschil mogelijk. Dit is geen officiële Diyanet-app.";
+"imsakiye.source_calculated" = "De tijden worden op uw apparaat voor uw locatie berekend. Het begin van de ramadan kan per land verschillen; volg uw lokale kalender.";
+"compass.aligned" = "U kijkt richting de qibla";
+"compass.camera" = "Zoek met camera";
+"common.close" = "Sluiten";
+"common.stop" = "Stop";
+"mosques.directions" = "Route";
+"settings.notifications.sound" = "Meldingsgeluid";
+"settings.notifications.sound_adhan" = "Adhan";
+"settings.notifications.sound_short" = "Korte toon";
+"settings.notifications.prayers" = "Voor welke gebeden?";
+"settings.notifications.preview" = "Luister naar de adhan";
+"settings.notifications.sound_note" = "Is de app gesloten, dan klinken de eerste 27 seconden van de adhan; is de app open, dan de volledige adhan.";
+"notification.reopen" = "Open Kıble Bul één keer om meldingen te blijven ontvangen.";
+"adhan.playing" = "Adhan wordt afgespeeld";
+"settings.about.adhan_credit" = "Adhan-opname: Aaqib Azeez (CC0, Wikimedia Commons)";
+"theme.section" = "Kleurthema";
+"theme.emerald" = "Smaragd";
+"theme.night" = "Nachtblauw";
+"theme.rose" = "Roos";
+"theme.amber" = "Amber";
+"theme.violet" = "Violet";
+"settings.pro.feature_widget" = "Gebedstijden-widget op het beginscherm";
+"settings.pro.feature_themes" = "4 extra kleurthema's";
+"settings.pro.widget_howto" = "Houd om de widget toe te voegen het beginscherm ingedrukt, tik op Wijzig > Voeg widget toe en kies Kıble Bul.";
+"widget.name" = "Gebedstijden";
+"widget.description" = "Het volgende gebed en de resterende tijd.";
+"widget.locked" = "Ontgrendel met Kıble Pro";
+"widget.no_location" = "Open de app één keer om uw locatie in te stellen";

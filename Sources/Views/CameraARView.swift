@@ -6,6 +6,7 @@ import SwiftUI
 /// başka bir yere gönderilmez — yalnızca ekranda anlık gösterilir.
 struct CameraARView: View {
     @EnvironmentObject private var locationManager: LocationManager
+    @Environment(\.dismiss) private var dismiss
     @State private var cameraPermissionGranted = false
     @State private var cameraPermissionDenied = false
 
@@ -30,7 +31,7 @@ struct CameraARView: View {
                     Image(systemName: "arrow.up")
                         .resizable()
                         .frame(width: 64, height: 64)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(abs(remainder(arrowRotationDegrees, 360)) <= 5 ? Color.green : Color.white)
                         .shadow(radius: 8)
                         .rotationEffect(.degrees(arrowRotationDegrees))
                         .animation(.easeOut(duration: 0.2), value: arrowRotationDegrees)
@@ -54,6 +55,17 @@ struct CameraARView: View {
             } else {
                 ProgressView(NSLocalizedString("camera.preparing", comment: "Kamera hazırlanıyor…"))
             }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .topTrailing) {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 34))
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(.white, .black.opacity(0.55))
+            }
+            .accessibilityLabel(Text("common.close"))
+            .padding()
         }
         .task {
             await requestCameraPermission()

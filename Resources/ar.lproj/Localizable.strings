@@ -1,7 +1,6 @@
 /* التبويبات */
 "tab.compass" = "البوصلة";
 "tab.prayer_times" = "الأوقات";
-"tab.camera" = "الكاميرا";
 "tab.mosques" = "المساجد";
 "tab.settings" = "الإعدادات";
 
@@ -30,7 +29,7 @@
 /* شاشة أوقات الصلاة */
 "prayer_times.next" = "الصلاة القادمة: %@";
 "prayer_times.today_section" = "أوقات اليوم";
-"prayer_times.disclaimer" = "تُحسب الأوقات على جهازك حسب موقعك (طريقة تركيا / المذهب الحنفي). قد تحدث فروق طفيفة في مدن مختلفة.";
+"prayer_times.disclaimer" = "تُحسب الأوقات على جهازك حسب موقعك بالطريقة المعتمدة في تركيا. قد تختلف عن التقويم الرسمي بدقيقة أو دقيقتين.";
 "prayer_times.waiting_location" = "بانتظار الموقع";
 "prayer_times.waiting_location_detail" = "إذن الموقع مطلوب لحساب أوقات الصلاة. ستظهر الأوقات تلقائيًا بعد منح الإذن.";
 "prayer_times.request_permission" = "طلب إذن الموقع";
@@ -51,64 +50,76 @@
 /* الإعدادات — Kıble Pro */
 "settings.title" = "الإعدادات";
 "settings.pro.section" = "Kıble Bul Pro";
-"settings.pro.active" = "اشتراكك نشط — استخدام بدون إعلانات";
+"settings.pro.active" = "اشتراكك نشط — الأداة والألوان متاحة";
 "settings.pro.manage" = "يمكنك إدارة اشتراكك أو إلغاءه من إعدادات iPhone > Apple ID > الاشتراكات.";
 "settings.pro.restore" = "استعادة المشتريات";
-"settings.pro.description" = "يمكنك فتح النسخة المجانية واستخدامها 3 مرات يوميًا. يزيل Kıble Pro هذا الحد وجميع الإعلانات — دفعة واحدة مدى الحياة.";
-"settings.pro.monthly_title" = "Kıble Pro شهري";
-"settings.pro.yearly_title" = "Kıble Pro سنوي";
-"settings.pro.per_month" = "%@ / شهريًا";
-"settings.pro.per_year" = "%@ / سنويًا";
+"settings.pro.description" = "تطبيق Kıble Bul مجاني وبدون إعلانات. يفتح Kıble Pro ميزتين إضافيتين ويدعم التطوير.";
 "settings.pro.price_loading" = "جارٍ تحميل السعر…";
 "settings.pro.price_unavailable" = "تعذّر تحميل السعر حاليًا. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.";
-"settings.pro.subscribe_monthly" = "اشترك شهريًا";
-"settings.pro.subscribe_yearly" = "اشترك سنويًا";
 "settings.pro.retry" = "أعد المحاولة";
-"settings.pro.savings_badge" = "الأفضل قيمةً";
-"settings.pro.legal_disclaimer" = "سيتم خصم المبلغ من حساب Apple ID عند تأكيد الشراء. يتجدد الاشتراك تلقائيًا ما لم يتم إلغاؤه قبل 24 ساعة على الأقل من نهاية الفترة الحالية، ويتم تحصيل رسوم التجديد خلال 24 ساعة قبل انتهاء الفترة. يمكنك إدارة اشتراكك أو إيقاف التجديد التلقائي في أي وقت من إعدادات iPhone > Apple ID > الاشتراكات.";
 "settings.pro.eula" = "شروط الاستخدام (EULA)";
-"settings.pro.privacy" = "سياسة الخصوصية";
 "settings.pro.purchase_pending" = "عملية الشراء بانتظار الموافقة (مثل قيود وقت الشاشة).";
 "settings.pro.purchase_failed" = "تعذّر إتمام الشراء: %@";
-"settings.pro.unavailable" = "الاشتراك غير متاح حاليًا، يرجى المحاولة لاحقًا.";
 "settings.pro.restore_failed" = "تعذّرت استعادة المشتريات: %@";
-
-/* حد الاستخدام اليومي المجاني / شاشة الاشتراك */
-"usage.banner.remaining" = "استخداماتك المجانية المتبقية اليوم: %d/%d";
-"usage.paywall.title" = "لقد استهلكت حد الاستخدام المجاني اليوم";
-"usage.paywall.message" = "لقد استخدمت جلساتك المجانية الـ %d لهذا اليوم. احصل على Kıble Pro بدفعة واحدة لاستخدام غير محدود وبدون إعلانات.";
-"usage.paywall.reset_note" = "يتجدد حد استخدامك المجاني اليومي كل ليلة عند منتصف الليل.";
-
-/* الإعدادات — صوت الأذان */
-"settings.ezan_sound.section" = "صوت الأذان";
-"settings.ezan_sound.enable" = "تشغيل صوت الأذان";
-"settings.ezan_sound.style" = "القارئ / المقام";
-"settings.ezan_sound.explanation" = "عند دخول الوقت، يُشغَّل أذان حقيقي بدلًا من صوت الإشعار (كاملًا عند فتح التطبيق، وأول 30 ثانية عند إغلاقه).";
-"settings.ezan_sound.style.classic" = "كلاسيكي";
-"settings.ezan_sound.style.hicaz" = "مقام الحجاز";
-"settings.ezan_sound.style.saba" = "مقام الصبا";
-"settings.ezan_sound.style.rast" = "مقام الراست";
 
 /* الإعدادات — الإشعارات */
 "settings.notifications.section" = "إشعارات أوقات الصلاة";
 "settings.notifications.toggle" = "تفعيل الإشعارات";
 "settings.notifications.permission_denied" = "تم رفض إذن الإشعارات. يمكنك تفعيله من إعدادات iPhone > الإشعارات > Kıble Bul.";
-"settings.notifications.location_pending" = "الموقع غير متاح بعد. حاول مرة أخرى بعد تحديد الموقع.";
-"settings.notifications.scheduled" = "تم ضبط إشعارات أوقات الصلاة لمدة 7 أيام القادمة.";
-"settings.notifications.privacy_note" = "تُحسب الإشعارات على جهازك فقط؛ لا يُرسل موقعك إلى أي خادم.";
+"settings.notifications.location_pending" = "بانتظار تحديد موقعك. ستُضبط الإشعارات تلقائيًا بعد ذلك.";
+"settings.notifications.privacy_note" = "تُحسب الإشعارات وتُضبط على جهازك دون إنترنت.";
 
 /* الإعدادات — حول */
 "settings.about.section" = "حول";
 "settings.about.version" = "الإصدار";
 "settings.about.privacy" = "سياسة الخصوصية";
-"settings.pro.lifetime_title" = "Kıble Pro مدى الحياة";
 "settings.pro.one_time" = "%@ · دفعة واحدة";
-"settings.pro.lifetime_badge" = "بدون اشتراك";
 "settings.pro.buy_lifetime" = "شراء مرة واحدة";
 "settings.pro.lifetime_note" = "دفعة واحدة لا تتجدد تلقائيًا. يمكنك استعادتها على جميع أجهزتك بنفس معرّف Apple.";
-"settings.pro.active_lifetime" = "Kıble Pro مدى الحياة مفعّل — استخدام غير محدود وبدون إعلانات";
+"settings.pro.active_lifetime" = "Kıble Pro نشط مدى الحياة. شكرًا لك!";
 "tip.section" = "ادعم المطوّر";
 "tip.explanation" = "يطوّر Kıble Bul مطوّر واحد. إن أعجبك التطبيق فإن دعمًا بسيطًا يساعد في إضافة ميزات جديدة. الدعم لا يفتح أي ميزة وهو اختياري تمامًا.";
 "tip.thanks.title" = "جزاك الله خيرًا!";
 "tip.thanks.message" = "شكرًا جزيلًا لدعمك. أنت تساعدنا على مواصلة تطوير Kıble Bul.";
 "tip.thanks.ok" = "حسنًا";
+"tab.imsakiye" = "رمضان";
+"imsakiye.title" = "إمساكية رمضان";
+"imsakiye.days_left" = "باقٍ %d يومًا على رمضان";
+"imsakiye.until_iftar" = "الوقت المتبقي للإفطار";
+"imsakiye.until_imsak" = "الوقت المتبقي للإمساك";
+"imsakiye.ended" = "انتهى رمضان 2027. عيد مبارك!";
+"imsakiye.change" = "تغيير";
+"imsakiye.choose_city" = "اختر المدينة";
+"imsakiye.search" = "ابحث عن مدينة";
+"imsakiye.current_location" = "موقعي الحالي";
+"imsakiye.day" = "اليوم";
+"imsakiye.share" = "مشاركة";
+"imsakiye.source_official" = "أوقات مراكز المدن وفق تقويم 2027 لرئاسة الشؤون الدينية التركية. قد يختلف التوقيت بضع دقائق في الأقضية. هذا التطبيق ليس تطبيقًا رسميًا لها.";
+"imsakiye.source_calculated" = "تُحسب الأوقات على جهازك حسب موقعك. قد تختلف بداية رمضان من بلد لآخر؛ يُرجى اتباع التقويم المحلي.";
+"compass.aligned" = "أنت متجه نحو القبلة";
+"compass.camera" = "ابحث بالكاميرا";
+"common.close" = "إغلاق";
+"common.stop" = "إيقاف";
+"mosques.directions" = "الاتجاهات";
+"settings.notifications.sound" = "صوت الإشعار";
+"settings.notifications.sound_adhan" = "الأذان";
+"settings.notifications.sound_short" = "تنبيه قصير";
+"settings.notifications.prayers" = "لأي الصلوات؟";
+"settings.notifications.preview" = "استمع إلى الأذان";
+"settings.notifications.sound_note" = "عند إغلاق التطبيق تُسمع أول 27 ثانية من الأذان، وعند فتحه يُسمع الأذان كاملًا.";
+"notification.reopen" = "افتح Kıble Bul مرة واحدة لمواصلة تلقي إشعارات الصلاة.";
+"adhan.playing" = "يُرفع الأذان";
+"settings.about.adhan_credit" = "تسجيل الأذان: Aaqib Azeez (CC0, Wikimedia Commons)";
+"theme.section" = "لون التطبيق";
+"theme.emerald" = "زمردي";
+"theme.night" = "أزرق ليلي";
+"theme.rose" = "وردي";
+"theme.amber" = "كهرماني";
+"theme.violet" = "بنفسجي";
+"settings.pro.feature_widget" = "أداة أوقات الصلاة على الشاشة الرئيسية";
+"settings.pro.feature_themes" = "4 ألوان إضافية";
+"settings.pro.widget_howto" = "لإضافة الأداة، المس مطولًا مساحة فارغة على الشاشة الرئيسية ثم تعديل > إضافة أداة واختر Kıble Bul.";
+"widget.name" = "أوقات الصلاة";
+"widget.description" = "الصلاة التالية والوقت المتبقي.";
+"widget.locked" = "يُفتح مع Kıble Pro";
+"widget.no_location" = "افتح التطبيق مرة لتحديد موقعك";

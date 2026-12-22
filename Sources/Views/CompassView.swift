@@ -6,6 +6,7 @@ import SwiftUI
 /// yönünü) gösterdiğinde kullanıcı kıbleye dönük demektir.
 struct CompassView: View {
     @EnvironmentObject private var locationManager: LocationManager
+    @State private var showCamera = false
 
     private var qiblaBearing: Double? {
         guard let location = locationManager.location else { return nil }
@@ -18,6 +19,12 @@ struct CompassView: View {
         return qiblaBearing - locationManager.heading
     }
 
+    /// Telefonun tepesi kıbleye ±5° içinde bakıyor mu?
+    private var isAligned: Bool {
+        guard qiblaBearing != nil, locationManager.headingAccuracy >= 0 else { return false }
+        return abs(remainder(arrowRotationDegrees, 360)) <= 5
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 32) {
@@ -25,7 +32,7 @@ struct CompassView: View {
 
                 ZStack {
                     Circle()
-                        .strokeBorder(Color.secondary.opacity(0.3), lineWidth: 2)
+                        .strokeBorder(isAligned ? Color.green : Color.secondary.opacity(0.3), lineWidth: isAligned ? 5 : 2)
                         .frame(width: 280, height: 280)
 
                     ForEach(Array(stride(from: 0, to: 360, by: 30)), id: \.self) { degree in
@@ -35,7 +42,7 @@ struct CompassView: View {
                     Image(systemName: "location.north.fill")
                         .resizable()
                         .frame(width: 56, height: 56)
-                        .foregroundStyle(.tint)
+                        .foregroundStyle(isAligned ? AnyShapeStyle(Color.green) : AnyShapeStyle(.tint))
                         .rotationEffect(.degrees(arrowRotationDegrees))
                         .animation(.easeOut(duration: 0.2), value: arrowRotationDegrees)
 
@@ -53,10 +60,20 @@ struct CompassView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Spacer()
+                Button { showCamera = true } label: {
+                    Label("compass.camera", systemImage: "camera")
+                }
+                .buttonStyle(.bordered)
+
+                Spacer(minLength: 0)
             }
             .padding(.top, 24)
             .navigationTitle(Text("compass.title"))
+            .sensoryFeedback(trigger: isAligned) { _, aligned in aligned ? .success : nil }
+            .fullScreenCover(isPresented: $showCamera) { CameraARView() }
+            #if DEBUG
+            .onAppear { if DemoMode.showCamera { showCamera = true } }
+            #endif
         }
     }
 
@@ -76,6 +93,10 @@ struct CompassView: View {
             } else if locationManager.headingAccuracy < 0 {
                 Label("compass.status.calibrating", systemImage: "gyroscope")
                     .foregroundStyle(.orange)
+            } else if isAligned {
+                Label("compass.aligned", systemImage: "checkmark.circle.fill")
+                    .font(.headline)
+                    .foregroundStyle(.green)
             } else {
                 Label("compass.status.ready", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
