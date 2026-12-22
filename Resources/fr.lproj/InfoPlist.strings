@@ -1,2 +1,2 @@
-"NSLocationWhenInUseUsageDescription" = "Nous avons besoin de votre position pour déterminer la Qibla et calculer les horaires de prière. Elle n'est envoyée au service de carte (OpenStreetMap) que lors de la recherche de mosquées, et nous ne la conservons pas.";
+"NSLocationWhenInUseUsageDescription" = "Nous avons besoin de votre position pour déterminer la Qibla et calculer les horaires de prière. Elle n'est envoyée au service de carte (OpenStreetMap / Apple Maps) que lors de la recherche de mosquées, et nous ne la conservons pas.";
 "NSCameraUsageDescription" = "Nous avons besoin de l'accès à la caméra pour afficher la direction de la Qibla sur l'image de la caméra en direct. L'image n'est jamais enregistrée ni envoyée où que ce soit.";

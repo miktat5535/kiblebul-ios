@@ -1,2 +1,2 @@
-"NSLocationWhenInUseUsageDescription" = "Wir benötigen Ihren Standort, um die Qibla-Richtung zu bestimmen und die Gebetszeiten zu berechnen. Nur bei der Suche nach Moscheen wird er an den Kartendienst (OpenStreetMap) gesendet; wir speichern ihn nicht.";
+"NSLocationWhenInUseUsageDescription" = "Wir benötigen Ihren Standort, um die Qibla-Richtung zu bestimmen und die Gebetszeiten zu berechnen. Nur bei der Suche nach Moscheen wird er an den Kartendienst (OpenStreetMap / Apple Maps) gesendet; wir speichern ihn nicht.";
 "NSCameraUsageDescription" = "Wir benötigen Kamerazugriff, um die Qibla-Richtung über dem Live-Kamerabild anzuzeigen. Das Bild wird niemals aufgezeichnet oder irgendwohin gesendet.";

@@ -44,7 +44,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-        NSLocationWhenInUseUsageDescription: "Kıble yönünü ve bulunduğunuz yere göre namaz vakitlerini hesaplamak için konumunuza ihtiyacımız var. Yalnızca yakındaki camileri aradığınızda konumunuz harita servisine (OpenStreetMap) gönderilir; saklanmaz."
+        NSLocationWhenInUseUsageDescription: "Kıble yönünü ve bulunduğunuz yere göre namaz vakitlerini hesaplamak için konumunuza ihtiyacımız var. Yalnızca yakındaki camileri aradığınızda konumunuz harita servisine (OpenStreetMap / Apple Maps) gönderilir; saklanmaz."
         NSCameraUsageDescription: "Kıble yönünü canlı kamera görüntüsü üzerinde gösterebilmek için kameraya ihtiyacımız var. Görüntü kaydedilmez ve hiçbir yere gönderilmez."
         ITSAppUsesNonExemptEncryption: false
     entitlements:
